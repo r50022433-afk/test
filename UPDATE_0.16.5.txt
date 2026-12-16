@@ -1,0 +1,12 @@
+PIRATE SEA — UPDATE 0.16.5
+
+SHIP ALMANAC BOOK
+- Replaced the simple almanac list with a two-page, parchment-style book interface.
+- Added separate Enemy Fleet and Allied Fleet catalogue sections.
+- Added page navigation and a detailed entry page with ship art, hull, damage, speed, description, and special mechanic.
+- Catalogue includes all 15 enemy ship types (0–14) and all 6 player ships (standard + five unlockable ships).
+- All entries remain visible; enemy entries gain an Encountered stamp after being defeated.
+- Retained the second book tab for regular boosts and anti-boosts.
+- Added discovery tracking for every enemy type, including the older ships.
+
+The almanac uses the project's existing ship textures and supports the current English and Russian labels.

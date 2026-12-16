@@ -1,0 +1,12 @@
+PIRATE SEA — UPDATE 0.16.7
+ALMANAC STAT LAYOUT FIX
+
+Fixed the ship-stat display in the open-book almanac.
+
+Before: the three GridContainer columns could collapse to very narrow widths, causing captions such as “ПРОЧНОСТЬ”, “УРОН” and “СКОРОСТЬ” to wrap vertically one character at a time.
+
+Now: hull, damage and speed are displayed as three horizontal cards in one row. Each card has a minimum width, captions do not wrap, and the complete caption is available as a tooltip if the game window is unusually narrow.
+
+The “appears from wave” line, ship descriptions, mechanics, discoveries, allied and enemy catalogs, and boost pages are unchanged.
+
+Validation: source/archive structural checks completed and ZIP integrity verified. A Godot executable was not available here, so runtime UI rendering was not tested.

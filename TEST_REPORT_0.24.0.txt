@@ -1,0 +1,36 @@
+PIRATE SEA 0.24.0 — CHAPTER III STATIC VERIFICATION REPORT
+===========================================================
+Environment Note:
+- Godot 4.x engine binary is NOT installed in this sandbox VM.
+- All GDScript syntax structure, indentation consistency, bracket balance,
+  asset/resource path existence, enemy fleet counts, and localization separation
+  were verified statically via Python inspection scripts.
+- Live runtime playtesting in Godot 4.x (PC/Android) remains to be executed
+  by the developer on a machine with Godot 4.x installed.
+
+Static Checks Passed:
+1. Bracket/Paren/Brace Balance: (0, 0, 0) across all modified/new scripts:
+   - main.gd (9176 lines, 4-space indent, mixed_indent=False)
+   - chapter3_data.gd (456 lines, tab indent, mixed_indent=False)
+   - martin_deck.gd (50 lines, tab indent, mixed_indent=False)
+   - iron_king_v2_boss.gd (312 lines, tab indent, mixed_indent=False)
+   - overlord_boss.gd (259 lines, tab indent, mixed_indent=False)
+   - enemy.gd (809 lines, tab indent, mixed_indent=False)
+   - cannonball.gd (185 lines, tab indent, mixed_indent=False)
+   - convoy_ship.gd (145 lines, 4-space indent, mixed_indent=False)
+2. Resource Paths (res://):
+   - All Chapter III textures (ships, portraits, blueprints) exist on disk.
+   - All Chapter III audio files (.ogg music and SFX) exist on disk.
+3. Chapter III Enemy Fleet Counts:
+   - Mission 1 (ID 20): 120 ships
+   - Mission 2 (ID 21): 130 ships (+ 3-ship Small Convoy)
+   - Mission 3 (ID 22): 140 ships (+ Martin Grant island encounter)
+   - Mission 4 (ID 23): 150 ships
+   - Mission 5 (ID 24): 160 ships
+   - Mission 6 (ID 25): 170 ships
+   - Mission 7 (ID 26): 180 ships (+ 5-ship Grand Convoy)
+   - Mission 8 (ID 27): 190 ships
+   - Mission 9 (ID 28): 200 ships (+ Iron King 2.0 boss, 18,000 HP, 3 phases)
+   - Mission 10 (ID 29): 0 regular/elite ships (Overlord Vessel boss, 24,000 HP, 3 phases)
+4. Localization Separation:
+   - RU, EN, and KK strings separated cleanly; 0 Kazakh characters leaked into RU strings.

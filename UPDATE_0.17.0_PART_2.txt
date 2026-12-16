@@ -1,0 +1,30 @@
+PIRATE SEA 0.17.0 — PART 2
+CONVOY ESCORT + CHAPTER I EXPANSION
+
+CONVOY ESCORT
+- The three merchant ships now have different roles and stats:
+  • Fast Courier — 220 HP, fastest, no damage reduction.
+  • Merchant Barge — 260 HP, medium speed, 10% damage reduction.
+  • Cargo Galleon — 320 HP, slowest, 20% damage reduction.
+- At least two of the three ships must reach the destination to win.
+- Press R within 185 world units of a damaged convoy ship to restore 60 HP.
+- The team has three repairs per run, with a shared 12-second cooldown.
+- In P2P rooms, the host validates repair requests and synchronizes repaired ship state.
+- Enemies ignore convoy ships that have already arrived or been destroyed.
+- The result reports delivered/lost ships and adds a coin reward.
+
+CHAPTER I — EDWARD'S CAMPAIGN
+- Added one optional bonus objective to each of the ten Chapter I missions.
+- Objectives vary by mission: collect chests, preserve hull strength, or defeat selected enemy classes.
+- Completing a bonus objective awards 75 extra coins.
+- Mission briefing now shows the bonus objective; the in-game HUD tracks its progress, and the completion panel reports whether it was completed.
+- Existing mission order, individual battle maps, fleet compositions and five-times fleet formations are preserved.
+- Edward's inherited starter boat remains the standard small boat with a strict 50 HP maximum.
+- Chapters II–VI remain locked and unchanged.
+
+CONTROLS
+- R — repair a nearby damaged convoy ship (Convoy Escort only).
+
+TESTING NOTE
+- Static source checks are performed for this package.
+- A Godot 4 executable is not available in this environment, so runtime rendering, combat balance and live multiplayer tests still need to be checked by opening project.godot in Godot 4.x.

@@ -1,0 +1,86 @@
+PIRATE SEA 0.40.0 PRE-RELEASE
+
+- Story pacing: Chapter II mission fleets reduced to 40–62 enemies while preserving each mission's enemy-type pattern.
+- Story pacing: Chapter III fleet composition retained, but repeated groups scaled to approximately 38% (minimum two per class); elite placement and the boss-only finale remain.
+- Story pacing: Chapter I–II queued enemies now arrive in short groups of 2–3 with a shorter interval and a higher active-enemy cap; Chapter III groups arrive more frequently.
+- Maps: added small outer reef formations with mission-dependent placement to Chapter III's standard battle maps; convoy lanes and the boss arena are kept separate.
+- Ship upgrades: the shipyard now shows upgrade progress bars instead of numeric level fractions.
+- Nicholas's workshop summary no longer lists numeric upgrade levels; progress is represented by the bars in the upgrade cards.
+- Chapter III dialogue continuity corrected: Uncle Thomas no longer appears as a present-day speaking crew member; the affected lines now belong to Nicholas.
+- Project version metadata updated to 0.40.0.
+
+VALIDATION NOTES
+- Static source checks: balanced brackets/strings and no duplicate main.gd function declarations.
+- Chapter III portrait image references checked against project files; all referenced portrait assets exist.
+- Godot 4.x is not installed in the build environment. The project was not parsed or run in-engine, and no new APK was compiled.
+- The uploaded archive was named 0.38.0, but its internal project.godot version was 0.36.0. This release was built from the source files in that archive; the previous APK was not carried forward because it would not contain these source changes.
+
+PIRATE SEA 0.17.0 — ANDROID PORT
+
+- Added landscape-first Android display settings and adaptive viewport scaling.
+- Added touch movement buttons and touch actions for firing, trading, convoy repairs and pausing.
+- Added nearest-enemy auto-aim while holding the fire control; desktop mouse aiming remains unchanged.
+- Released held movement/fire inputs on pause, leaving the game, losing app focus and finishing a story mission.
+- Capped Android gameplay at 60 FPS by default and hid desktop-only window resolution/FPS controls on mobile.
+- Added Android launcher icons, Internet/LAN networking permissions and an Android export preset.
+- Android APK export and on-device runtime verification remain pending because the build environment has no Godot editor/export templates or Android SDK.
+
+PIRATE SEA 0.17.0 PART 1
+
+- Added the Convoy Escort game mode: three merchant ships travel across the map while enemy ships prioritize attacking the convoy. Protect at least two ships to complete the mission.
+- Added a game-mode selection screen for solo play.
+- Added a host-side game-mode selector in P2P rooms. The host-selected mode is sent to connected players when the match starts.
+- Added convoy ship health bars and host-authoritative convoy position/health synchronization for network guests.
+- Added the Weekly Event button as a locked placeholder with a lock icon and "SOON..." label. The event itself is not active in Part 1.
+- Added a "What's New?" page for the update.
+- Preserved the Chapter I rework from 0.16.8 without altering its story content in this build. Chapters II–VI remain locked.
+
+Implementation note:
+- This archive was updated at source level. A Godot runtime/editor was not available in the build environment, so the project could not be launched for an in-engine test. Please run the project in Godot and test solo convoy, host/guest convoy, and the existing story mode before treating this build as release-ready.
+
+PIRATE SEA 0.16.8 — CHAPTER I REWORK
+
+- Reworked only Chapter I; Chapters II–VI remain locked for later development.
+- Preserved Edward Rain Jr.'s story and expanded all ten mission dialogues.
+- Increased each Chapter I fleet to five formations; final mission still has one flagship.
+- Added mission-specific visual map landmarks.
+- Added ship thumbnails to the fleet list and illustrations for all boosts/hindrances.
+- Removed Treasure Echo; added Ricochet Core (up to 3 bounces at 60% damage per bounce) and Reload Curse (8 sec, +70% reload time).
+
+PIRATE SEA 0.16.7 — ALMANAC STAT LAYOUT FIX
+
+- Replaced the three-column GridContainer for ship stats with a horizontal HBox row.
+- Each stat card now has a guaranteed minimum width, so captions stay left-to-right on one line instead of wrapping one character at a time.
+- Hull, damage and speed remain in three separate, evenly expanding cards on every ship entry.
+- Kept the wave-of-first-appearance field and all existing ship descriptions and unlock tracking.
+
+PIRATE SEA 0.16.3 - FLEET & FOUR-PLAYER UPDATE
+
+- Removed the Storm Frigate enemy.
+- Added Ghost Clipper (phase dash), Fire Bombardier (three-shell spread), and Harpooner (temporary movement slow).
+- Added Sunforged Frigate (self-repair +8 HP every 12 seconds) and Phantom Corsair (automatically avoids one hit every 16 seconds, +8% speed).
+- Added five dedicated ship textures for the new enemy and allied ships.
+- Increased the ENet room limit to four players total (host plus three guests).
+- Reworked remote-player state storage and relay to track each connected peer separately; each guest's ship, health, nickname, buffs and coin balance now has its own state.
+- Lobby displays the connected player count and permits inviting additional friends until the room is full.
+- Updated teammate HUD to show every connected guest.
+- Each network player may trade with the same merchant once per event; one player's trade no longer removes the merchant for everyone.
+- Harpoon slow effect and visual chain are sent to the affected guest.
+- Ghost Clipper phase state is included in enemy synchronization.
+- Simplified promo-code screen: removed the explanatory reward sentence; activation code remains available.
+- Fixed the minelayer's mine direction variable at its previous line-181 error.
+
+
+0.16.5 — Ship Almanac Book
+- Replaced the plain almanac screen with an open-book, two-page catalogue.
+- Added all 15 enemy ships and all 6 player ships, with ship art and stats.
+- Added enemy/allied fleet categories, page navigation, and encountered stamps.
+- Retained a separate boosts and hindrances page.
+
+
+0.17.0 PART 2
+- Refined Convoy Escort with three distinct merchant ship roles, limited field repairs, P2P repair synchronization and a shared mission reward.
+- Corrected enemy targeting so arrived or destroyed convoy ships are not selected as targets.
+- Added ten optional Chapter I bonus objectives and 75-coin completion rewards.
+- Updated mission briefing, in-game HUD progress and completion screens for bonus objectives.
+- Kept Chapter I's ten mission maps, fleet scaling and Edward's 50 HP starter-boat cap intact.

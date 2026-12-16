@@ -1,0 +1,14 @@
+PIRATE SEA 0.23.0 — STATIC VERIFICATION REPORT
+
+CHECKED
+- Russian chapter-II mission descriptions, fleet summaries, mission objectives, notifications and endings were reviewed. The Russian branch of _chapter2_text no longer contains Kazakh-only letters; Kazakh strings remain in the KK branch.
+- The ordinary chest coin result is 100 coins. The chest result table and the visible odds text agree: 84% common coins, 10% crew, 4% ship, 1% Wave Lord and 1% ship upgrade. Existing duplicate-item compensation remains separate from the common reward.
+- Story regeneration applies 20% of max HP and clamps healing to max HP. Guaranteed boss-drop spawning bypasses the normal power-up cap; a missing node is recreated while the story objective is waiting for the pickup.
+- Standard player ship rendering now preserves the texture's portrait aspect ratio. Ship upgrade overlays are more visible. The Iron King uses the detailed dreadnought texture with additional phase-specific visual states.
+- Chapter-II mission maps use differentiated landmarks. The eighth Chapter-II mission now creates a single dedicated fortress with towers, walls, bastions, a gate, courtyard, keep, cannons and banners instead of three generic docks. Its objective marker is positioned outside the fortress collision.
+- Project version, Windows export metadata and Android export metadata were advanced to 0.23.0. Existing project resources and save paths were retained.
+- Modified GDScript files passed source-level delimiter checks; _chapter2_text calls were checked for three arguments; static res:// references were checked (the one unmatched pattern is the existing dynamic enemy_%d.png resource path).
+
+NOT RUN
+- A Godot executable/editor is not installed in this build environment. Therefore the project could not be imported or launched in the engine, and live gameplay checks were not possible.
+- Windows PC and Android exports were not produced or device-tested here. The existing export presets remain in the project and have updated version metadata.

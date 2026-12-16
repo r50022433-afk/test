@@ -1,0 +1,25 @@
+PIRATE SEA — UPDATE 0.16.8
+CHAPTER I REWORK • ALMANAC ART • NEW EFFECTS
+
+STORY CAMPAIGN
+- The update focuses only on Chapter I: "Inheritance of the Old Captain". Chapters II–VI remain locked.
+- Edward Rain Jr.'s established story, his uncle Thomas, the inherited small boat, the letter, the map and the Aurora mystery are retained.
+- All ten Chapter I missions now use five formations of their existing enemy fleet: 15 enemies in Mission 1, 20 in Mission 2, increasing to 60 in Mission 10. The final mission keeps one flagship; repeated flagship slots become battleships.
+- Each Chapter I battle map keeps its individual island layout and receives extra navigation landmarks such as buoys, reefs, signal fires, lighthouse beams, wrecks and fishing gear. These visual additions do not add collision walls.
+- Each mission's original dialogue remains, with extra character exchanges and story clues.
+- Edward's starter boat remains capped at 50 HP. Enemy HP and damage values are not multiplied; difficulty rises through larger fleets and the existing encounter variety.
+
+SHIP ALMANAC
+- Enemy and allied ship portraits are now visible in the fleet list buttons as well as the detail page.
+- Every boost and hindrance entry now has an illustration.
+- Added art for Ricochet Core and Reload Curse.
+
+EFFECTS
+- Removed Treasure Echo from pickups, HUD, treasure rendering, drops and the almanac.
+- Added Ricochet Core as a once-per-run permanent upgrade: each cannonball can bounce to up to three additional unique enemies; each bounce deals 60% of the previous hit's damage.
+- Added Reload Curse as an 8-second hindrance that increases cannon reload time by 70%.
+- Updated the all-hindrances achievement to require all four hindrances.
+
+VALIDATION
+- Source edits and referenced texture paths were checked, and the final ZIP archive was tested for structural integrity.
+- Godot runtime validation was not available in this environment; the project should be opened and tested in Godot 4 before release.

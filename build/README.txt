@@ -1,0 +1,1 @@
+No 0.40.0 APK is included. This is the updated Godot project source. Export a fresh APK from Godot 4.x after runtime testing and Android export-template setup.\n

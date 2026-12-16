@@ -1,0 +1,13 @@
+PIRATE SEA — UPDATE 0.16.4
+
+CHANGES
+- New enemy ship types 10–14 are gated until wave 20. A spawn guard also blocks scripted/manual spawns before wave 20.
+- Enemy type 11 (the triple-shot raider, not the Fire Bombardier) now waits 6.0 seconds between three-shell salvos.
+- Added Ship Almanac under Ship. The Ships tab unlocks entries for enemy types 10–14 after the player sinks them and displays description, damage, speed, and mechanic.
+- Added Almanac Boosts & Hindrances tab with descriptions of regular boosts and anti-boosts.
+- Split Shipyard into Upgrade Ship and Buy Ships tabs.
+- Replaced textures for the three new enemy ships and two new allied ships with full top-down transparent sprites.
+
+TEST NOTES
+- ZIP integrity and asset dimensions were checked.
+- Script edits were reviewed statically. Godot is not installed in this environment, so a Godot editor parse and live gameplay test could not be run here.

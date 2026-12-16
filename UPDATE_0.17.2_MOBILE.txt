@@ -1,0 +1,40 @@
+PIRATE SEA — ALPHA 0.17.2 MOBILE PORT
+
+WHAT CHANGED
+- Added landscape-first mobile layout for Android.
+- Added a large left virtual joystick for sailing and a right virtual joystick for aiming.
+- Added a hold-to-fire button; it repeats shots using the existing cannon reload timer.
+- Added contextual touch actions: TRADE appears near a trading ship; REPAIR CONVOY appears in convoy mode.
+- Added a touch pause button.
+- Added a saved touch-control size slider (75%–150%) in Settings. Convoy repair button state follows the repair cooldown and shows the remaining seconds; trade button hides after a completed local trade.
+- Existing menu screens continue to use a vertical ScrollContainer; mobile menus use a single-column button layout. The ship almanac changes from a two-page PC spread into a vertically stacked, scrollable mobile layout.
+- Pause menu now fits the screen and scrolls when necessary.
+- Kraken already had an HP bar in 0.17.1. The mobile port keeps it, widens/adapts it to the viewport and updates its fill from the boss HP ratio.
+- Updated network room guidance for Wi-Fi/hotspot play and displays the host's local IPv4 address.
+- Room-code discovery retries UDP broadcast while searching; entering the host IP remains available as a fallback.
+- The existing ENet P2P host/client mode is retained (UDP port 24567; room discovery uses UDP 24568).
+- Added Android export preset with INTERNET, ACCESS_NETWORK_STATE and ACCESS_WIFI_STATE permissions enabled.
+- The phone can remain awake during a voyage to avoid screen sleep interrupting play.
+
+HOTSPOT CO-OP
+1. Device A enables its Wi-Fi hotspot.
+2. Device B joins that hotspot.
+3. Device A opens Network Game and creates a room.
+4. Device B enters the six-character room code. If discovery is blocked by the hotspot, Device B enters the local IPv4 address shown on Device A.
+5. The host starts the chosen mode after the guest connects.
+
+IMPORTANT NETWORK LIMITS
+- Direct P2P works when both devices can communicate on the same local Wi-Fi/hotspot network.
+- Some hotspot implementations enable client/AP isolation or block UDP broadcasts. In that case use the displayed host IP; if direct UDP is blocked entirely by the hotspot/router, that network will not allow P2P play.
+- Playing across two unrelated internet connections is not provided by this LAN P2P build; it would need a relay/matchmaking service or a supported VPN path.
+- No dedicated game server is required for same-hotspot co-op. The room creator is the host.
+
+ANDROID EXPORT
+- Open this folder in Godot 4.x.
+- Install/configure the Android export templates, Android SDK and JDK in Editor Settings.
+- Use Project > Export and review the included Android preset. It already enables Internet and local-network state permissions; configure Android SDK/JDK and export templates, then export an APK.
+- This delivery is the Godot source project ZIP, not a compiled APK: no Godot executable/Android export toolchain was available in the build environment.
+
+VALIDATION STATUS
+- Source-level checks and resource-path checks are included in TEST_REPORT_MOBILE.txt.
+- A Godot runtime / Android device / two-device hotspot playtest was not available here. Test touch multi-input, screen sizes, local UDP discovery, manual IP joining, convoy repair/trading and the Kraken fight on devices before public release.

@@ -1,0 +1,29 @@
+PIRATE SEA 0.17.0 — ANDROID PORT
+
+WHAT IS READY
+- Landscape Android layout with adaptive viewport scaling for different screen aspect ratios.
+- On-screen four-way movement pad.
+- Hold FIRE for repeated cannon shots; mobile auto-aim selects the nearest enemy ship.
+- TRADE and CONVOY REPAIR touch buttons.
+- On-screen pause button; movement/fire inputs are released when pausing, leaving a mission, or the app loses focus.
+- Mobile HUD spacing keeps the Chapter I objective and teammate panel clear of the touch controls.
+- Desktop keyboard/mouse controls remain available and desktop mouse aiming is unchanged.
+- Android launcher icons and an Android export preset are included.
+- OpenGL Compatibility renderer is retained for broad Android device support.
+- Android Internet and Wi-Fi/network permissions are enabled for the project's existing UDP/ENet P2P features.
+
+BUILD AN APK FROM A DESKTOP GODOT EDITOR
+1. Open this folder as a project in Godot 4.x.
+2. Install the export templates matching the exact Godot editor version.
+3. Install OpenJDK 17 and the Android SDK, then set Java SDK Path and Android SDK Path in Editor Settings.
+4. Open Project -> Export, select the Android preset and export a debug APK to build/Pirate_Sea_0.17.0.apk.
+5. For a release/store build, create and configure your own release keystore. Keep that keystore and its passwords private.
+
+ANDROID-EDITOR OPTION
+The Godot Android Editor can export a project on an Android device without separately installing OpenJDK or the Android SDK. Follow the Android Editor's own export-template setup steps.
+
+REQUIREMENTS / LIMITATIONS
+- This package is an Android-ready Godot project, not a compiled APK. The current build environment did not contain Godot, the Android SDK, or export templates, so an APK could not be generated or installed/tested here.
+- A real Android device test is still needed for touch layout, performance, sound, and multiplayer.
+- Existing P2P networking still depends on the same LAN/VPN reachability described in README.txt; this port does not add a public matchmaking/relay server.
+- The package identifier is com.piratesea.game. Choose and keep a final identifier before publishing; changing it creates a separate app installation on Android.

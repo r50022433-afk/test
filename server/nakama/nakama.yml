@@ -1,0 +1,16 @@
+name: pirate-sea-nakama
+data_dir: "/nakama/data/"
+logger:
+  level: "INFO"
+socket:
+  server_key: "${NAKAMA_SERVER_KEY:-change-me-in-env}"
+  port: 7350
+  max_message_size_bytes: 8192
+console:
+  port: 7351
+  username: "admin"
+  password: "${NAKAMA_CONSOLE_PASSWORD:-change-me-in-env}"
+session:
+  token_expiry_sec: 86400
+runtime:
+  path: "/nakama/data/modules"

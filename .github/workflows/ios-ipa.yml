@@ -1,0 +1,54 @@
+name: Build Unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ios-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.7.2 & iOS Export Templates
+        run: |
+          GODOT_VER="4.7.2-stable"
+          TMPL_VER="4.7.2.stable"
+          curl -L -o godot.zip "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_macos.universal.zip"
+          unzip -q godot.zip -d /tmp/godot_bin
+          rm godot.zip
+
+          curl -L -o templates.tpz "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_export_templates.tpz"
+          mkdir -p "$HOME/Library/Application Support/Godot/export_templates/${TMPL_VER}"
+          unzip -q templates.tpz -d /tmp/godot_tmpls
+          mv /tmp/godot_tmpls/templates/* "$HOME/Library/Application Support/Godot/export_templates/${TMPL_VER}/"
+          rm -rf templates.tpz /tmp/godot_tmpls
+
+      - name: Import & Export Xcode project from Godot
+        run: |
+          GODOT_BIN="/tmp/godot_bin/Godot.app/Contents/MacOS/Godot"
+          mkdir -p ios_build
+          "$GODOT_BIN" --headless --path . --import || true
+          "$GODOT_BIN" --headless --path . --export-release "iOS" "ios_build/PirateSea.xcodeproj"
+
+      - name: Build unsigned .app & package .ipa
+        run: |
+          XCODEPROJ=$(find ios_build -maxdepth 2 -name "*.xcodeproj" | head -n 1)
+          echo "Using project: $XCODEPROJ"
+          xcodebuild             -project "$XCODEPROJ"             -scheme "PirateSea"             -configuration Release             -sdk iphoneos             -derivedDataPath ios_build/DerivedData             CODE_SIGNING_ALLOWED=NO             CODE_SIGNING_REQUIRED=NO             CODE_SIGN_IDENTITY=""             build
+
+          APP_PATH=$(find ios_build/DerivedData/Build/Products/Release-iphoneos -maxdepth 2 -name "*.app" | head -n 1)
+          echo "Found app: $APP_PATH"
+          mkdir -p ipa_out/Payload
+          cp -R "$APP_PATH" ipa_out/Payload/
+          cd ipa_out
+          zip -qry ../PirateSea-0.40.0-unsigned.ipa Payload
+
+      - name: Upload .ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PirateSea-0.40.0-unsigned-ipa
+          path: PirateSea-0.40.0-unsigned.ipa

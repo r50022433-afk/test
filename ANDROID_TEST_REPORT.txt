@@ -1,0 +1,18 @@
+PIRATE SEA 0.17.0 — ANDROID PORT CHECK REPORT
+
+STATIC CHECKS COMPLETED
+- Verified the Android export preset contains the documented Android package, version, architecture, icon, and network-permission fields.
+- Verified project orientation is landscape (SCREEN_LANDSCAPE = 0).
+- Verified all three exported launcher icon paths exist; adaptive foreground/background images are each at least 432x432 pixels.
+- Verified Android touch controls are connected to the existing movement, cannon, merchant, convoy repair, and pause functions.
+- Verified the desktop mouse-aim path remains enabled when mobile auto-aim is inactive.
+- Verified the Android export output folder exists in the project archive.
+- Verified the project resource references and script declarations with static checks.
+
+NOT TESTED IN THIS ENVIRONMENT
+- Godot parser / scene import / runtime execution.
+- APK export, installation, or device-specific touch behavior.
+- Actual phone performance, thermal behavior, audio, and live multiplayer sessions.
+
+REASON
+The build environment does not contain the Godot editor, matching Android export templates, or Android SDK. Therefore this archive is the Android-ready Godot project source, not a compiled APK.

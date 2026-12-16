@@ -1,0 +1,30 @@
+PIRATE SEA 0.40.0 PRE-RELEASE — SOURCE CHECK REPORT
+
+CHANGES INCLUDED
+- Chapter II story fleet targets reduced to 40, 42, 45, 48, 50, 54, 58 and 62 ships.
+- Chapter III repeated fleet groups scaled to about 38% of their previous counts, with a minimum of two ships per listed type.
+- Chapter I–II queued enemy spawns now arrive in groups of 2–3, approximately every 0.85 seconds, with a maximum of 9 queued enemies active.
+- Chapter III queued groups now spawn more frequently, with a maximum of 12 active queued enemies.
+- Added mission-dependent outer reef placements to standard Chapter III maps. Special convoy layouts and the Chapter III boss arena retain their dedicated layouts.
+- Shipyard upgrade levels are represented by progress bars instead of numeric level fractions.
+- Nicholas workshop summary now directs attention to progress bars rather than showing numeric upgrade levels.
+
+STATIC CHECKS COMPLETED
+- main.gd: 378 function declarations; no duplicate function names.
+- main.gd and chapter3_data.gd: balanced quotes and bracket pairs in a lightweight source scan.
+- Chapter III dialogue portrait image paths checked; all 9 referenced portrait assets exist.
+- project.godot version metadata set to 0.40.0.
+
+IMPORTANT LIMITATIONS
+- The uploaded ZIP filename says 0.38.0, but the project.godot inside it identified the source as 0.36.0. The updated project is based on the actual source contained in that archive.
+- Godot 4.x is not installed in this environment. These changes have NOT been validated by the Godot parser or runtime.
+- No new APK/IPA was built. The previous APK was removed from the release build folder so it cannot be mistaken for the updated 0.40.0 build.
+- The approved sea events Sea Whirlpool, Dense Fog and Golden Barrel, dynamic ship damage, boss intro cutscenes, living ocean, chest roulette redesign, and a full dialogue proofreading pass are not yet implemented in this source update. They remain listed as outstanding work rather than being represented as complete.
+- Before calling this release stable, open the project in Godot 4.x and test all missions in Chapters I–III, save migration, shipyard purchases, mobile layout, and multiplayer sessions.
+
+
+FOLLOW-UP IMPLEMENTATION NOTES
+- Dynamic ship damage visuals added to player.gd.
+- Ambient ocean life added in living_ocean.gd and attached to GameLayer.
+- Chest spin timing now eases from fast to slow; pre-roll reward logic and published drop odds were not modified.
+- Static source checks performed. Godot runtime/editor test not performed in this environment.

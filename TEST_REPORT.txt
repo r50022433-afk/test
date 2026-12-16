@@ -1,0 +1,36 @@
+PIRATE SEA 0.17.0 PART 2 — STRUCTURAL CHECK REPORT
+
+SOURCE CHECKS
+- Main GDScript and the edited gameplay scripts passed a quote / bracket balance check.
+- No duplicate function names were found in the edited scripts.
+- All literal res:// asset references were found in the project.
+- Obsolete Treasure Echo source references were removed; only a save-migration erase remains absent from active gameplay.
+- Both new 256x256 transparent effect icons are present.
+
+STORY CHECKS
+- Chapter I only is displayed and launchable: ten missions.
+- Chapters II–VI remain in the data for future work but are hidden and blocked by the mission briefing guard.
+- Each Chapter I fleet is expanded to five formations: 15, 20, 25, 30, 35, 40, 45, 50, 55 and 60 enemies.
+- The flagship appears once in Mission 10; repeated flagship slots are replaced by battleships.
+- Edward's starter boat remains capped at 50 HP. Enemy HP and damage values are unchanged.
+
+ALMANAC / EFFECT CHECKS
+- The 15 enemy and 6 allied ship catalog entries point to existing ship textures.
+- All 12 positive almanac entries and all 4 hindrance entries have existing illustration assets.
+- Ricochet Core is run-permanent and allows up to 3 further hits at 60% of the previous hit's damage per bounce.
+- Reload Curse lasts 8 seconds and multiplies cannon reload time by 1.7.
+- Treasure Echo is removed from pickups, drops, HUD, treasure rendering, and the almanac.
+
+LIMITATION
+- A Godot executable was not available, so project parsing, runtime combat, UI rendering, and multiplayer behavior were not tested in-engine. Open the project in Godot 4 and play through all ten Chapter I missions before release.
+
+
+PART 2 CHECKS
+- Scanned all 17 GDScript files: balanced strings/brackets and no duplicate function declarations were found.
+- Checked literal res:// asset references. The only parameterized reference is textures/ships/enemy_%d.png; the numbered enemy_0.png through enemy_14.png assets are present.
+- Convoy network start now passes the selected mode to a guest who joins an already-running room.
+- Convoy repair requests are host-validated; clients receive the repaired ship index, shared remaining repairs and cooldown.
+- Chapter I bonus progress is shown during missions; each of the ten missions has a separate condition and a 75-coin reward.
+
+REMAINING VALIDATION
+- Godot 4 is not installed in this environment. The project could not be parsed or played in-engine, so scene loading, visual layout, combat balance and live P2P behavior remain unverified. Run the project in Godot 4.x and test solo convoy, host/guest convoy, joining mid-session, and all ten Chapter I bonus objectives before release.

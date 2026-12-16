@@ -1,0 +1,46 @@
+PIRATE SEA — ALPHA 0.17.1 PC UPDATE
+
+This update is based on the 0.17.0 Part 2 project and keeps its existing PC controls and convoy balance.
+
+CONVOY ESCORT (PC)
+- Preserves the three escort ships and their different hull, speed, and damage-reduction profiles.
+- Keeps the existing victory condition: at least two of the three ships must arrive.
+- Keeps the R-key repair action, three repairs per run, +60 HP per repair, and 12-second cooldown.
+- Adds a clear in-game convoy panel listing each ship's condition and current HP.
+- The briefing explicitly lists PC controls: WASD / arrow keys, mouse aim, Space or left mouse button to fire, R to repair.
+
+CHAPTER I — MISSION 10: KRAKEN
+- After the mission's 60-ship fleet is defeated, the Kraken appears as a separate final boss encounter.
+- The Kraken is a huge octopus with eight individually damageable tentacles.
+- The boss has three phases, its own health bar, and increasingly frequent attacks.
+- Tentacle attacks include a slam, a grab, and a whirlpool/slow effect. Each attack has a visible warning zone.
+- The boss retreats into the deep after its health reaches zero; it is not shown as killed.
+- A storm lasts throughout the encounter. Lightning strikes random marked locations around the arena and is not aimed at the player. A nearby player ship can take incidental damage; strikes can also hit the Kraken or its tentacles.
+- Victory grants 500 run coins and the Kraken Slayer achievement. The existing Edward starter-boat 50 HP cap is unchanged.
+
+CAPTAIN'S CHESTS
+- Adds a chest screen to the main menu.
+- Players can open 1, 3, 5, or 10 chests in one batch.
+- All selected chests spin together for a short animation; every chest reveals its own reward.
+- Cost: 250 in-game coins per chest. No real-money purchase is used by this feature.
+- Reward odds: 42% for 100 coins, 28% for 175, 17% for 300, 9% for 600, 3% for 1000, and 1% for a ship-upgrade voucher. If all upgrades are maxed, that special result converts to 1500 coins.
+- Chest openings and Kraken trophies are saved and shown in statistics.
+- Chest UI text is available in English, Russian, and Kazakh.
+
+NOTES
+- The crew roles are a design proposal and are not implemented as interactive crew management in this update.
+- This archive was statically checked for balanced delimiters and valid res:// resource paths. A Godot executable was not available in the build environment, so an in-engine launch/playtest has not been performed here.
+
+
+CREW SYSTEM — DESIGN PROPOSAL FOR A FUTURE UPDATE (NOT IMPLEMENTED IN 0.17.1)
+- Edward remains the player-controlled captain and makes the final decisions.
+- First Mate: improves crew morale and reduces the cooldown of coordinated crew abilities.
+- Boatswain: improves ship handling, turning, and sailing speed.
+- Gunner: improves cannon reload speed and cannon damage.
+- Navigator: helps plan routes and warns about reefs, currents, and dangerous sea zones.
+- Lookout: spots enemy ships sooner and gives earlier warnings for incoming attacks, including Kraken attack zones.
+- Mechanic / Shipwright: repairs hull damage and restores damaged sails or cannons between encounters.
+- Quartermaster: manages cargo, improves salvage yields, and offers better trade prices.
+- Doctor: treats injured crew and reduces recovery time after battles.
+- Cook: supports morale and can provide a temporary crew buff before a voyage.
+- The intended future system gives each recruit a name, background, level, specialization, and personal trait; these roles are a design plan only and are not recruitable or active in this archive.

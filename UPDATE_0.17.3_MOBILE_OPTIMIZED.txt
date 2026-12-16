@@ -1,0 +1,23 @@
+PIRATE SEA 0.17.3 — MOBILE OPTIMIZATION & CHEST REBALANCE
+
+REWARD CHESTS
+- Chest price remains 250 coins.
+- Common reward remains 100 coins (89%).
+- Second reward tier is now 1,100 coins (7%).
+- Higher rewards: 1,800 (2%), 3,000 (1%), 5,000 (0.5%); upgrade voucher (0.5%).
+- Expected coin-only return is 257 coins per chest before assigning any value to the upgrade voucher (250 coins spent).
+- The 1,100-coin tier returns 4.4 times the chest price. The result remains random; this is a long-run mathematical average, not a guarantee for every opening.
+
+MOBILE PERFORMANCE
+- Added a mobile enemy ceiling of 18; convoy enemy ceiling is 10. Distant enemy AI updates at a reduced rate.
+- Capped mobile player shots (36), enemy shots (48), sea effects (48), pickup sparkles (18), mines (8), and powerups (4).
+- Fixed enemy powerup drops bypassing the normal powerup limit; this could cause gradual accumulation in long runs.
+- Projectiles clean up on lifetime expiry and when they leave the play area. Effects and sparkles have count and lifetime limits.
+- Reduced mobile redraw/update rates for ocean shader, weather, decorations, effects, HUD, fog visibility and pickup animations.
+- Added a less expensive ocean shader path on mobile; desktop visual path remains unchanged.
+- Mobile frame cap is limited to 60 FPS to avoid unnecessarily high device load; desktop retains configurable FPS cap.
+- Existing player input and physics were not throttled. Enemy AI and cosmetic redraws were reduced selectively.
+
+TEST STATUS
+- Static source checks and archive integrity checks are recorded in TEST_REPORT_MOBILE.txt.
+- Godot runtime/editor and Android export toolchain were not available during this build; no APK or measured on-device FPS claim is included.

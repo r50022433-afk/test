@@ -1,0 +1,23 @@
+PIRATE SEA 0.17.0 PART 1 — UPDATE NOTES
+
+NEW MODE: CONVOY ESCORT
+- Three merchant ships sail across the map.
+- Enemy ships prioritize the nearest convoy ship.
+- Enemy cannonballs and ramming attacks can damage convoy ships.
+- Each convoy ship has its own health bar.
+- The mission succeeds if at least two of the three ships reach the destination.
+- The mission fails if fewer than two ships make it through.
+
+NETWORK PLAY
+- The room host can choose Voyage or Convoy Escort before starting.
+- The selected mode is sent to connected players.
+- Convoy ship positions and health are synchronized by the host.
+
+WEEKLY EVENT
+- The button is visible but locked.
+- The lock and "SOON..." label indicate that the event is planned for a later part.
+- No weekly event progress or rewards are active in Part 1.
+
+CHAPTER I
+- The existing Chapter I rework from 0.16.8 is preserved unchanged in this Part 1 build; the next story-content pass still needs its own mission/dialogue/map additions.
+- Chapters II–VI remain locked.
