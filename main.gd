@@ -66,10 +66,10 @@ const BP_AUTO_REPAIR_TEX: Texture2D = preload("res://textures/blueprints/bp_auto
 const BP_LOCKED_TEX: Texture2D = preload("res://textures/blueprints/bp_locked.png")
 const UPGRADE_KEYS := ["hull", "cannons", "sails", "reload", "armor"]
 const UPGRADE_NAMES := {"hull":"Укреплённый корпус", "cannons":"Улучшенные пушки", "sails":"Быстрые паруса", "reload":"Быстрая перезарядка", "armor":"Броня"}
-const UPGRADE_COSTS := {"hull":250, "cannons":300, "sails":200, "reload":350, "armor":400}
+const UPGRADE_COSTS := {"hull":500, "cannons":600, "sails":400, "reload":700, "armor":800}
 const CH2_UPGRADE_KEYS := ["hull", "cannons", "sails", "reload", "maneuverability"]
 const CH2_UPGRADE_NAMES := {"hull":"Корпус", "cannons":"Пушки", "sails":"Паруса", "reload":"Перезарядка", "maneuverability":"Манёвренность"}
-const CH2_UPGRADE_BASE_COSTS := {"hull":250, "cannons":300, "sails":200, "reload":350, "maneuverability":250}
+const CH2_UPGRADE_BASE_COSTS := {"hull":500, "cannons":600, "sails":400, "reload":700, "maneuverability":500}
 const CH2_UPGRADE_PER_LEVEL := {"hull":26, "cannons":5, "sails":5, "reload":5, "maneuverability":5}
 const UI_FONT: FontFile = preload("res://fonts/DejaVuSans.ttf")
 const RESOLUTION_OPTIONS := ["960x540", "1280x720", "1600x900", "1920x1080"]
@@ -115,7 +115,7 @@ const TEXT := {
 		"boosts":"ACTIVE BOOSTS", "boost_wind":"Wind", "boost_magnet":"Treasure Magnet", "boost_lucky":"Lucky Charm", "boost_chest":"Chest speed", "boost_double_cannon":"Double Cannon", "boost_big_shells":"Big Cannonballs", "boost_double_coins":"Double Coins", "boost_triple_cannon":"Triple Shot", "boost_invincibility":"Invincibility", "boost_core":"Powerful Core", "wind_direction":"WIND DIRECTION",
 		"anti_first":"Rough Seas — collect your first hindrance", "anti_all":"Storm Survivor — collect all 4 hindrances",
 		"anti_anchor":"Heavy Anchor", "anti_headwind":"Headwind", "anti_fog":"Sea Fog", "hindrances":"ACTIVE HINDRANCES", "effects":"ACTIVE EFFECTS",
-		"language_name":"English", "chest_menu":"CHESTS", "chest_tier_common":"COMMON", "chest_tier_uncommon":"UNCOMMON", "chest_tier_rare":"RARE", "chest_tier_epic":"EPIC", "chest_tier_legendary":"LEGENDARY", "chest_tier_special":"SPECIAL", "chest_preview_bag":"Coin pouch", "chest_preview_purse":"Sailor's purse", "chest_preview_trade":"Trade supplies", "chest_preview_captain":"Captain's chest", "chest_preview_gold":"Golden treasure", "chest_preview_upgrade":"Upgrade voucher", "chests_title":"CAPTAIN'S CHESTS", "kraken_trophies":"Kraken trophies", "kraken_objective":"FINAL BOSS: KRAKEN • DESTROY ITS TENTACLES AND ATTACK THE BODY!", "kraken_waiting":"FLEET SUNK. SOMETHING IS RISING FROM THE DEEP...", "kraken_emerges":"THE KRAKEN AWAKENS! THUNDER SHAKES THE REEFS!", "kraken_retreats":"THE KRAKEN RETREATS INTO THE DEEP! +500 COINS • KRAKEN TROPHY EARNED", "kraken_health":"KRAKEN • PHASE %d • %d / %d HP", "kraken_achievement":"DEPTHS CONQUEROR", "convoy_status_title":"MERCHANT CONVOY", "convoy_status_lost":"LOST", "convoy_status_arrived":"DELIVERED", "convoy_courier":"FAST COURIER", "convoy_barge":"MERCHANT BARGE", "convoy_galleon":"CARGO GALLEON", "convoy_repair_instruction":"R — repair nearby (+180 HP)", "chests_balance":"Your coins: %d", "chests_price":"Price per chest: %d coins", "chests_select":"Choose 1, 3, 5 or 10 chests. All reels spin together; each result is revealed separately.", "chests_rewards":"Drop odds: 84% — exactly 100 coins, 10% — crew member, 4% — new ship, 1% — Wave Lord, 1% — ship upgrade. The common coin reward is always 100.", "chests_opened":"Chests opened: %d", "chests_open_one":"OPEN %d CHEST — %d COINS", "chests_open_many":"OPEN %d CHESTS — %d COINS", "chests_no_coins":"NOT ENOUGH COINS. NEED %d • HAVE %d", "chests_spinning":"OPENING %d CHEST(S)...", "chest_roll_box":"CHEST %02d • SPIN: %s", "chest_upgrade":"UPGRADE VOUCHER — %s +1 LEVEL", "chest_coins":"+%d COINS", "chest_result":"CHEST %02d • %s • %s", "chests_summary":"DONE! Spent: %d • Coins won: %d • Balance: %d", "chests_upgrades":"UPGRADES", "kraken_slayer":"Kraken Slayer — survive the Kraken and force it back into the deep", "shop":"SHIPYARD", "stats":"STATISTICS & RECORDS", "coins":"Coins", "buy":"UPGRADE", "max_level":"MAX LEVEL", "runs":"Voyages", "total_kills":"Total ships sunk", "total_chests":"Chests found", "playtime":"Time at sea", "best_wave":"Best wave", "best_kills":"Best kills", "event_storm":"SEA STORM", "storm_warning":"LIGHTNING STRIKE INCOMING!", "event_ghost":"GHOST SHIP", "event_wreck":"SHIPWRECK", "event_trader":"TRADING SHIP", "trade_hint":"Press E to trade: 50 coins for 35 HP", "not_enough":"Not enough coins", "trade_done":"Trade complete", "boost_shield":"Protective Hull", "boost_reload":"Rapid Reload", "boost_ricochet":"Ricochet Core", "anti_reload_curse":"Reload Curse",
+		"language_name":"English", "chest_menu":"CHESTS", "chest_tier_common":"COMMON", "chest_tier_uncommon":"UNCOMMON", "chest_tier_rare":"RARE", "chest_tier_epic":"EPIC", "chest_tier_legendary":"LEGENDARY", "chest_tier_special":"SPECIAL", "chest_preview_bag":"Coin pouch", "chest_preview_purse":"Sailor's purse", "chest_preview_trade":"Trade supplies", "chest_preview_captain":"Captain's chest", "chest_preview_gold":"Golden treasure", "chest_preview_upgrade":"Upgrade voucher", "chests_title":"CAPTAIN'S CHESTS", "kraken_trophies":"Kraken trophies", "kraken_objective":"FINAL BOSS: KRAKEN • DESTROY ITS TENTACLES AND ATTACK THE BODY!", "kraken_waiting":"FLEET SUNK. SOMETHING IS RISING FROM THE DEEP...", "kraken_emerges":"THE KRAKEN AWAKENS! THUNDER SHAKES THE REEFS!", "kraken_retreats":"THE KRAKEN RETREATS INTO THE DEEP! +250 COINS • KRAKEN TROPHY EARNED", "kraken_health":"KRAKEN • PHASE %d • %d / %d HP", "kraken_achievement":"DEPTHS CONQUEROR", "convoy_status_title":"MERCHANT CONVOY", "convoy_status_lost":"LOST", "convoy_status_arrived":"DELIVERED", "convoy_courier":"FAST COURIER", "convoy_barge":"MERCHANT BARGE", "convoy_galleon":"CARGO GALLEON", "convoy_repair_instruction":"R — repair nearby (+180 HP)", "chests_balance":"Your coins: %d", "chests_price":"Price per chest: %d coins", "chests_select":"Choose 1, 3, 5 or 10 chests. All reels spin together; each result is revealed separately.", "chests_rewards":"Drop odds: 84% — exactly 100 coins, 10% — crew member, 4% — new ship, 1% — Wave Lord, 1% — ship upgrade. The common coin reward is always 100.", "chests_opened":"Chests opened: %d", "chests_open_one":"OPEN %d CHEST — %d COINS", "chests_open_many":"OPEN %d CHESTS — %d COINS", "chests_no_coins":"NOT ENOUGH COINS. NEED %d • HAVE %d", "chests_spinning":"OPENING %d CHEST(S)...", "chest_roll_box":"CHEST %02d • SPIN: %s", "chest_upgrade":"UPGRADE VOUCHER — %s +1 LEVEL", "chest_coins":"+%d COINS", "chest_result":"CHEST %02d • %s • %s", "chests_summary":"DONE! Spent: %d • Coins won: %d • Balance: %d", "chests_upgrades":"UPGRADES", "kraken_slayer":"Kraken Slayer — survive the Kraken and force it back into the deep", "shop":"SHIPYARD", "stats":"STATISTICS & RECORDS", "coins":"Coins", "buy":"UPGRADE", "max_level":"MAX LEVEL", "runs":"Voyages", "total_kills":"Total ships sunk", "total_chests":"Chests found", "playtime":"Time at sea", "best_wave":"Best wave", "best_kills":"Best kills", "event_storm":"SEA STORM", "storm_warning":"LIGHTNING STRIKE INCOMING!", "event_ghost":"GHOST SHIP", "event_wreck":"SHIPWRECK", "event_trader":"TRADING SHIP", "trade_hint":"Press E to trade: 50 coins for 35 HP", "not_enough":"Not enough coins", "trade_done":"Trade complete", "boost_shield":"Protective Hull", "boost_reload":"Rapid Reload", "boost_ricochet":"Ricochet Core", "anti_reload_curse":"Reload Curse",
 		"pause":"PAUSED",
 		"resume":"RESUME",
 		"pause_settings":"SETTINGS",
@@ -193,7 +193,7 @@ const TEXT := {
 		"boosts":"АКТИВНЫЕ УСИЛЕНИЯ", "boost_wind":"Попутный ветер", "boost_magnet":"Магнит сокровищ", "boost_lucky":"Удача", "boost_chest":"Ускорение от сундука", "boost_double_cannon":"Двойная пушка", "boost_big_shells":"Крупные ядра", "boost_double_coins":"x2 монеты", "boost_triple_cannon":"Тройной выстрел", "boost_invincibility":"Бессмертие", "boost_core":"Мощное ядро", "wind_direction":"НАПРАВЛЕНИЕ ВЕТРА",
 		"anti_first":"Непростое море — подобрать первое антиусиление", "anti_all":"Покоритель шторма — собрать все 4 вида антиусилений",
 		"anti_anchor":"Тяжёлый якорь", "anti_headwind":"Встречный ветер", "anti_fog":"Морской туман", "hindrances":"АНТИУСИЛЕНИЯ", "effects":"АКТИВНЫЕ ЭФФЕКТЫ",
-		"language_name":"Русский", "chest_menu":"СУНДУКИ", "chest_tier_common":"ОБЫЧНЫЙ", "chest_tier_uncommon":"НЕОБЫЧНЫЙ", "chest_tier_rare":"РЕДКИЙ", "chest_tier_epic":"ЭПИЧЕСКИЙ", "chest_tier_legendary":"ЛЕГЕНДАРНЫЙ", "chest_tier_special":"ОСОБЫЙ", "chest_preview_bag":"Мешочек монет", "chest_preview_purse":"Кошель моряка", "chest_preview_trade":"Торговый запас", "chest_preview_captain":"Сундук капитана", "chest_preview_gold":"Золотой клад", "chest_preview_upgrade":"Купон улучшения", "chests_title":"СУНДУКИ КАПИТАНА", "kraken_trophies":"Трофеи Кракена", "kraken_objective":"ФИНАЛЬНЫЙ БОСС: КРАКЕН • УНИЧТОЖАЙ ЩУПАЛЬЦА И АТАКУЙ ТЕЛО!", "kraken_waiting":"ФЛОТ ПОТОПЛЕН. ЧТО-ТО ПОДНИМАЕТСЯ ИЗ ГЛУБИН...", "kraken_emerges":"КРАКЕН ПРОБУЖДАЕТСЯ! НЕБО НАД РИФАМИ РАСКАЛОЛОСЬ ОТ ГРОМА!", "kraken_retreats":"КРАКЕН СКРЫЛСЯ В ГЛУБИНЕ! +500 МОНЕТ • ПОЛУЧЕН ТРОФЕЙ КРАКЕНА", "kraken_health":"КРАКЕН • ФАЗА %d • %d / %d HP", "kraken_achievement":"ПОКОРИТЕЛЬ ГЛУБИН", "convoy_status_title":"ТОРГОВЫЙ КОНВОЙ", "convoy_status_lost":"ПОТЕРЯН", "convoy_status_arrived":"ДОСТАВЛЕН", "convoy_courier":"БЫСТРЫЙ КУРЬЕР", "convoy_barge":"ТОРГОВЫЙ БАРКАС", "convoy_galleon":"ГРУЗОВОЙ ГАЛЕОН", "convoy_repair_instruction":"R — ремонт рядом (+180 HP)", "chests_balance":"Твои монеты: %d", "chests_price":"Цена одного сундука: %d монет", "chests_select":"Выбери 1, 3, 5 или 10 сундуков. Все крутятся одновременно, каждая награда показывается отдельно.", "chests_rewards":"Шансы: 84% — ровно 100 монет, 10% — член экипажа, 4% — новый корабль, 1% — Повелитель волн, 1% — улучшение корабля. Обычная награда в монетах всегда составляет 100.", "chests_opened":"Открыто сундуков: %d", "chests_open_one":"ОТКРЫТЬ %d СУНДУК — %d МОНЕТ", "chests_open_many":"ОТКРЫТЬ %d СУНДУКОВ — %d МОНЕТ", "chests_no_coins":"НЕ ХВАТАЕТ МОНЕТ. НУЖНО %d • ЕСТЬ %d", "chests_spinning":"ОТКРЫВАЕМ %d СУНДУК(ОВ)...", "chest_roll_box":"СУНДУК %02d • КРУТКА: %s", "chest_upgrade":"КУПОН УЛУЧШЕНИЯ — %s +1 УРОВЕНЬ", "chest_coins":"+%d МОНЕТ", "chest_result":"СУНДУК %02d • %s • %s", "chests_summary":"ГОТОВО! Потрачено: %d • Получено монет: %d • Баланс: %d", "chests_upgrades":"УЛУЧШЕНИЯ", "kraken_slayer":"Покоритель глубин — заставить Кракена уйти обратно в глубину", "shop":"ПРОКАЧКА КОРАБЛЯ", "stats":"СТАТИСТИКА И РЕКОРДЫ", "coins":"Монеты", "buy":"УЛУЧШИТЬ", "max_level":"МАКСИМУМ", "runs":"Заплывов", "total_kills":"Всего потоплено кораблей", "total_chests":"Найдено сундуков", "playtime":"Время в море", "best_wave":"Лучшая волна", "best_kills":"Лучший результат по убийствам", "event_storm":"МОРСКАЯ БУРЯ", "storm_warning":"МОЛНИЯ! УЙДИТЕ ИЗ ОТМЕЧЕННОЙ ЗОНЫ!", "event_ghost":"КОРАБЛЬ-ПРИЗРАК", "event_wreck":"ЗАТОПЛЕННЫЙ КОРАБЛЬ", "event_trader":"ТОРГОВЫЙ КОРАБЛЬ", "trade_hint":"Нажми E: обменять 50 монет на 35 HP", "not_enough":"Недостаточно монет", "trade_done":"Обмен завершён", "boost_shield":"Защитный корпус", "boost_reload":"Быстрая перезарядка", "boost_ricochet":"Рикошетное ядро", "anti_reload_curse":"Проклятие перезарядки",
+		"language_name":"Русский", "chest_menu":"СУНДУКИ", "chest_tier_common":"ОБЫЧНЫЙ", "chest_tier_uncommon":"НЕОБЫЧНЫЙ", "chest_tier_rare":"РЕДКИЙ", "chest_tier_epic":"ЭПИЧЕСКИЙ", "chest_tier_legendary":"ЛЕГЕНДАРНЫЙ", "chest_tier_special":"ОСОБЫЙ", "chest_preview_bag":"Мешочек монет", "chest_preview_purse":"Кошель моряка", "chest_preview_trade":"Торговый запас", "chest_preview_captain":"Сундук капитана", "chest_preview_gold":"Золотой клад", "chest_preview_upgrade":"Купон улучшения", "chests_title":"СУНДУКИ КАПИТАНА", "kraken_trophies":"Трофеи Кракена", "kraken_objective":"ФИНАЛЬНЫЙ БОСС: КРАКЕН • УНИЧТОЖАЙ ЩУПАЛЬЦА И АТАКУЙ ТЕЛО!", "kraken_waiting":"ФЛОТ ПОТОПЛЕН. ЧТО-ТО ПОДНИМАЕТСЯ ИЗ ГЛУБИН...", "kraken_emerges":"КРАКЕН ПРОБУЖДАЕТСЯ! НЕБО НАД РИФАМИ РАСКАЛОЛОСЬ ОТ ГРОМА!", "kraken_retreats":"КРАКЕН СКРЫЛСЯ В ГЛУБИНЕ! +250 МОНЕТ • ПОЛУЧЕН ТРОФЕЙ КРАКЕНА", "kraken_health":"КРАКЕН • ФАЗА %d • %d / %d HP", "kraken_achievement":"ПОКОРИТЕЛЬ ГЛУБИН", "convoy_status_title":"ТОРГОВЫЙ КОНВОЙ", "convoy_status_lost":"ПОТЕРЯН", "convoy_status_arrived":"ДОСТАВЛЕН", "convoy_courier":"БЫСТРЫЙ КУРЬЕР", "convoy_barge":"ТОРГОВЫЙ БАРКАС", "convoy_galleon":"ГРУЗОВОЙ ГАЛЕОН", "convoy_repair_instruction":"R — ремонт рядом (+180 HP)", "chests_balance":"Твои монеты: %d", "chests_price":"Цена одного сундука: %d монет", "chests_select":"Выбери 1, 3, 5 или 10 сундуков. Все крутятся одновременно, каждая награда показывается отдельно.", "chests_rewards":"Шансы: 84% — ровно 100 монет, 10% — член экипажа, 4% — новый корабль, 1% — Повелитель волн, 1% — улучшение корабля. Обычная награда в монетах всегда составляет 100.", "chests_opened":"Открыто сундуков: %d", "chests_open_one":"ОТКРЫТЬ %d СУНДУК — %d МОНЕТ", "chests_open_many":"ОТКРЫТЬ %d СУНДУКОВ — %d МОНЕТ", "chests_no_coins":"НЕ ХВАТАЕТ МОНЕТ. НУЖНО %d • ЕСТЬ %d", "chests_spinning":"ОТКРЫВАЕМ %d СУНДУК(ОВ)...", "chest_roll_box":"СУНДУК %02d • КРУТКА: %s", "chest_upgrade":"КУПОН УЛУЧШЕНИЯ — %s +1 УРОВЕНЬ", "chest_coins":"+%d МОНЕТ", "chest_result":"СУНДУК %02d • %s • %s", "chests_summary":"ГОТОВО! Потрачено: %d • Получено монет: %d • Баланс: %d", "chests_upgrades":"УЛУЧШЕНИЯ", "kraken_slayer":"Покоритель глубин — заставить Кракена уйти обратно в глубину", "shop":"ПРОКАЧКА КОРАБЛЯ", "stats":"СТАТИСТИКА И РЕКОРДЫ", "coins":"Монеты", "buy":"УЛУЧШИТЬ", "max_level":"МАКСИМУМ", "runs":"Заплывов", "total_kills":"Всего потоплено кораблей", "total_chests":"Найдено сундуков", "playtime":"Время в море", "best_wave":"Лучшая волна", "best_kills":"Лучший результат по убийствам", "event_storm":"МОРСКАЯ БУРЯ", "storm_warning":"МОЛНИЯ! УЙДИТЕ ИЗ ОТМЕЧЕННОЙ ЗОНЫ!", "event_ghost":"КОРАБЛЬ-ПРИЗРАК", "event_wreck":"ЗАТОПЛЕННЫЙ КОРАБЛЬ", "event_trader":"ТОРГОВЫЙ КОРАБЛЬ", "trade_hint":"Нажми E: обменять 50 монет на 35 HP", "not_enough":"Недостаточно монет", "trade_done":"Обмен завершён", "boost_shield":"Защитный корпус", "boost_reload":"Быстрая перезарядка", "boost_ricochet":"Рикошетное ядро", "anti_reload_curse":"Проклятие перезарядки",
 		"pause":"ПАУЗА",
 		"resume":"ПРОДОЛЖИТЬ",
 		"pause_settings":"НАСТРОЙКИ",
@@ -304,7 +304,7 @@ const TEXT := {
 		"first_powerup":"Алғашқы күшейткіш — бірінші күшейткішті алу", "all_powerups":"Жинаушы — күшейткіштердің барлық 8 түрін жинау", "secret_cove":"Құпия шығанақ — үңгірі бар құпия аралды табу",
 		"boosts":"БЕЛСЕНДІ КҮШЕЙТКІШТЕР", "boost_wind":"Жел көмегі", "boost_magnet":"Қазына магниті", "boost_lucky":"Сәттілік", "boost_chest":"Сандық жылдамдығы", "boost_double_cannon":"Қос зеңбірек", "boost_big_shells":"Үлкен ядролар", "boost_double_coins":"x2 тиын", "boost_triple_cannon":"Үштік ату", "boost_invincibility":"Жеңілмеушілік", "boost_core":"Қуатты ядро", "wind_direction":"ЖЕЛ БАҒЫТЫ", "anti_first":"Дауылды теңіз — алғашқы кері әсерді алу", "anti_all":"Дауыл жеңімпазы — кері әсердің 4 түрін жинау",
 		"anti_anchor":"Ауыр зәкір", "anti_headwind":"Қарсы жел", "anti_fog":"Теңіз тұманы", "hindrances":"БЕЛСЕНДІ КЕДЕРГІЛЕР", "effects":"БЕЛСЕНДІ ӘСЕРЛЕР",
-		"language_name":"Қазақша", "chest_menu":"САНДЫҚТАР", "chest_tier_common":"ҚАРАПАЙЫМ", "chest_tier_uncommon":"ЕРЕКШЕ", "chest_tier_rare":"СИРЕК", "chest_tier_epic":"ЭПИКАЛЫҚ", "chest_tier_legendary":"АҢЫЗДЫҚ", "chest_tier_special":"АРНАЙЫ", "chest_preview_bag":"Тиын салынған дорба", "chest_preview_purse":"Теңізшінің әмияны", "chest_preview_trade":"Сауда қоры", "chest_preview_captain":"Капитан сандығы", "chest_preview_gold":"Алтын қазына", "chest_preview_upgrade":"Жақсарту купоны", "chests_title":"КАПИТАН САНДЫҚТАРЫ", "kraken_trophies":"Кракен олжалары", "kraken_objective":"СОҢҒЫ БОСС: КРАКЕН • ҚАРМАҚТАРЫН ЖОЙЫП, ДЕНЕСІНЕ ШАБУЫЛ ЖАСА!", "kraken_waiting":"ФЛОТ СУҒА КЕТТІ. ТЕРЕҢДІКТЕН БІР НӘРСЕ КӨТЕРІЛУДЕ...", "kraken_emerges":"КРАКЕН ОЯНДЫ! РИФТЕР ҮСТІНДЕ НАЙЗАҒАЙ ОЙНАП ТҰР!", "kraken_retreats":"КРАКЕН ТЕРЕҢДІККЕ ҚАЙТА КЕТТІ! +500 ТИЫН • КРАКЕН ТРОФЕЙІ АЛЫНДЫ", "kraken_health":"КРАКЕН • %d-ФАЗА • %d / %d HP", "kraken_achievement":"ТЕРЕҢДІКТІ ЖЕҢУШІ", "convoy_status_title":"САУДА КОНВОЙЫ", "convoy_status_lost":"ЖОҒАЛДЫ", "convoy_status_arrived":"ЖЕТКІЗІЛДІ", "convoy_courier":"ЖЫЛДАМ КУРЬЕР", "convoy_barge":"САУДА БАРКАСЫ", "convoy_galleon":"ЖҮК ГАЛЕОНЫ", "convoy_repair_instruction":"R — жақын кемені жөндеу (+180 HP)", "chests_balance":"Тиындарың: %d", "chests_price":"Бір сандықтың бағасы: %d тиын", "chests_select":"1, 3, 5 немесе 10 сандық таңда. Барлығы бірге айналады, әр сыйлық бөлек көрсетіледі.", "chests_rewards":"Мүмкіндік: 84% — дәл 100 тиын, 10% — экипаж мүшесі, 4% — жаңа кеме, 1% — Толқын Әміршісі, 1% — кеме жаңартуы. Қарапайым тиын сыйлығы әрқашан 100 болады.", "chests_opened":"Ашылған сандықтар: %d", "chests_open_one":"%d САНДЫҚТЫ АШУ — %d ТИЫН", "chests_open_many":"%d САНДЫҚТЫ АШУ — %d ТИЫН", "chests_no_coins":"ТИЫН ЖЕТКІЛІКСІЗ. КЕРЕК %d • БАРЫ %d", "chests_spinning":"%d САНДЫҚ АШЫЛУДА...", "chest_roll_box":"%02d САНДЫҚ • АЙНАЛУ: %s", "chest_upgrade":"ЖАҚСАРТУ КУПОНЫ — %s +1 ДЕҢГЕЙ", "chest_coins":"+%d ТИЫН", "chest_result":"%02d САНДЫҚ • %s • %s", "chests_summary":"ДАЙЫН! Жұмсалды: %d • Алынған тиын: %d • Қалдық: %d", "chests_upgrades":"ЖАҚСАРТУЛАР", "kraken_slayer":"Тереңдік жеңімпазы — Кракенді қайтадан тереңдікке қуу", 
+		"language_name":"Қазақша", "chest_menu":"САНДЫҚТАР", "chest_tier_common":"ҚАРАПАЙЫМ", "chest_tier_uncommon":"ЕРЕКШЕ", "chest_tier_rare":"СИРЕК", "chest_tier_epic":"ЭПИКАЛЫҚ", "chest_tier_legendary":"АҢЫЗДЫҚ", "chest_tier_special":"АРНАЙЫ", "chest_preview_bag":"Тиын салынған дорба", "chest_preview_purse":"Теңізшінің әмияны", "chest_preview_trade":"Сауда қоры", "chest_preview_captain":"Капитан сандығы", "chest_preview_gold":"Алтын қазына", "chest_preview_upgrade":"Жақсарту купоны", "chests_title":"КАПИТАН САНДЫҚТАРЫ", "kraken_trophies":"Кракен олжалары", "kraken_objective":"СОҢҒЫ БОСС: КРАКЕН • ҚАРМАҚТАРЫН ЖОЙЫП, ДЕНЕСІНЕ ШАБУЫЛ ЖАСА!", "kraken_waiting":"ФЛОТ СУҒА КЕТТІ. ТЕРЕҢДІКТЕН БІР НӘРСЕ КӨТЕРІЛУДЕ...", "kraken_emerges":"КРАКЕН ОЯНДЫ! РИФТЕР ҮСТІНДЕ НАЙЗАҒАЙ ОЙНАП ТҰР!", "kraken_retreats":"КРАКЕН ТЕРЕҢДІККЕ ҚАЙТА КЕТТІ! +250 ТИЫН • КРАКЕН ТРОФЕЙІ АЛЫНДЫ", "kraken_health":"КРАКЕН • %d-ФАЗА • %d / %d HP", "kraken_achievement":"ТЕРЕҢДІКТІ ЖЕҢУШІ", "convoy_status_title":"САУДА КОНВОЙЫ", "convoy_status_lost":"ЖОҒАЛДЫ", "convoy_status_arrived":"ЖЕТКІЗІЛДІ", "convoy_courier":"ЖЫЛДАМ КУРЬЕР", "convoy_barge":"САУДА БАРКАСЫ", "convoy_galleon":"ЖҮК ГАЛЕОНЫ", "convoy_repair_instruction":"R — жақын кемені жөндеу (+180 HP)", "chests_balance":"Тиындарың: %d", "chests_price":"Бір сандықтың бағасы: %d тиын", "chests_select":"1, 3, 5 немесе 10 сандық таңда. Барлығы бірге айналады, әр сыйлық бөлек көрсетіледі.", "chests_rewards":"Мүмкіндік: 84% — дәл 100 тиын, 10% — экипаж мүшесі, 4% — жаңа кеме, 1% — Толқын Әміршісі, 1% — кеме жаңартуы. Қарапайым тиын сыйлығы әрқашан 100 болады.", "chests_opened":"Ашылған сандықтар: %d", "chests_open_one":"%d САНДЫҚТЫ АШУ — %d ТИЫН", "chests_open_many":"%d САНДЫҚТЫ АШУ — %d ТИЫН", "chests_no_coins":"ТИЫН ЖЕТКІЛІКСІЗ. КЕРЕК %d • БАРЫ %d", "chests_spinning":"%d САНДЫҚ АШЫЛУДА...", "chest_roll_box":"%02d САНДЫҚ • АЙНАЛУ: %s", "chest_upgrade":"ЖАҚСАРТУ КУПОНЫ — %s +1 ДЕҢГЕЙ", "chest_coins":"+%d ТИЫН", "chest_result":"%02d САНДЫҚ • %s • %s", "chests_summary":"ДАЙЫН! Жұмсалды: %d • Алынған тиын: %d • Қалдық: %d", "chests_upgrades":"ЖАҚСАРТУЛАР", "kraken_slayer":"Тереңдік жеңімпазы — Кракенді қайтадан тереңдікке қуу", 
 		"new_fleet":"Жаңа флот — брондалған кемені, барлаушыны және линкорды батыру",
 		"sea_events":"Теңіз зерттеушісі — теңіздегі 4 оқиғаның барлығын көру",
 		"shop":"КЕМЕ ЖАСАУ ШЕБЕРХАНАСЫ",
@@ -647,7 +647,7 @@ var martin_double_cannon_unlocked := false
 var martin_ricochet_unlocked := false
 
 # --- Nicholas's 3 Active Inventions Balance Settings ---
-const NICHOLAS_INVENTION_COST := 1000
+const NICHOLAS_INVENTION_COST := 2000
 const NICHOLAS_BROADSIDE_DAMAGE := 65.0
 const NICHOLAS_BROADSIDE_SHOTS_PER_SIDE := 3
 const NICHOLAS_BROADSIDE_SPEED := 640.0
@@ -916,7 +916,7 @@ func _process(delta: float) -> void:
 			spawn_timer = 0.0
 			if get_tree().get_nodes_in_group("treasures").size() < 5:
 				_spawn_treasure()
-		if story_mode_active and nicholas_recruited and nicholas_auto_repair_level > 0 and not story_dialogue_active and is_instance_valid(player):
+		if nicholas_recruited and nicholas_auto_repair_level > 0 and not story_dialogue_active and is_instance_valid(player):
 			var ar_max := float(player.get("max_hp"))
 			if player_hp > 0.0 and player_hp < ar_max:
 				var ar_intervals := [0.0, 3.0, 2.0, 1.0]
@@ -1014,7 +1014,7 @@ func _process(delta: float) -> void:
 		var crew_armor_bonus := float(_crew_bonus_level("cook")) * 0.04
 		var crew_regen_rate := float(_crew_bonus_level("doctor")) * 0.8
 		var crew_headwind_resist := clampf(1.0 - float(_crew_bonus_level("boatswain")) * 0.12, 0.35, 1.0)
-		var chapter2_boost_active := story_mode_active and nicholas_recruited
+		var chapter2_boost_active := nicholas_recruited
 		var current_speed := 220.0 * (1.0 + float(_effective_upgrade_level("sails")) * 0.05) * crew_speed_mult
 		if chapter2_boost_active:
 			current_speed *= 1.0 + float(_chapter2_upgrade_level("sails")) * 0.05
@@ -1046,10 +1046,10 @@ func _process(delta: float) -> void:
 		player.set("armor_reduction", clampf(armor_total, 0.0, 0.85))
 		player.set("invincible", active_powerups.has("invincibility"))
 		player.set("can_collect_double_cannon", not permanent_boosts.has("double_cannon"))
-		player.set("auto_repair_level", nicholas_auto_repair_level if story_mode_active else 0)
-		player.set("broadside_guns_installed", story_mode_active and nicholas_broadside_unlocked)
-		player.set("emergency_barrier_installed", story_mode_active and nicholas_barrier_unlocked)
-		player.set("steam_booster_installed", story_mode_active and nicholas_steam_unlocked)
+		player.set("auto_repair_level", nicholas_auto_repair_level if nicholas_recruited else 0)
+		player.set("broadside_guns_installed", nicholas_broadside_unlocked)
+		player.set("emergency_barrier_installed", nicholas_barrier_unlocked)
+		player.set("steam_booster_installed", nicholas_steam_unlocked)
 		player.set("steam_speed_mult", NICHOLAS_STEAM_SPEED_MULT)
 		if nicholas_broadside_cd > 0.0:
 			nicholas_broadside_cd = maxf(0.0, nicholas_broadside_cd - delta)
@@ -1177,6 +1177,8 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("repair_convoy"):
 		if game_mode_id == "convoy" and convoy_repairs_remaining > 0:
 			_try_repair_convoy()
+		elif nicholas_broadside_unlocked:
+			_activate_nicholas_broadside()
 		else:
 			_activate_player_ability()
 		get_viewport().set_input_as_handled()
@@ -3060,7 +3062,7 @@ func _show_story_mission_complete() -> void:
 	box.add_child(title)
 	var detail := Label.new()
 	story_bonus_completed = _check_story_bonus_objective(story_mission_id) if story_mission_id < 10 else false
-	story_bonus_reward = 75 if story_bonus_completed else 0
+	story_bonus_reward = 38 if story_bonus_completed else 0
 	if story_bonus_reward > 0:
 		run_earned_coins += story_bonus_reward
 	var bonus_status := "ВЫПОЛНЕНА — +%d МОНЕТ" % story_bonus_reward if story_bonus_completed else "НЕ ВЫПОЛНЕНА"
@@ -5609,7 +5611,7 @@ func _process_new_sea_events(delta: float) -> void:
 			rpc_id(1, "_rpc_request_golden_barrel_pickup")
 
 func _grant_golden_barrel_reward(gpos: Vector2) -> void:
-	run_earned_coins += 450
+	run_earned_coins += 225
 	bonus_chests += 1
 	if is_instance_valid(player):
 		var max_hp := float(player.get("max_hp"))
@@ -5623,9 +5625,9 @@ func _grant_golden_barrel_reward(gpos: Vector2) -> void:
 	game_layer.add_child(fx)
 	_play_sfx("res://audio/pickup.ogg", -4.0)
 	_show_notification(_chapter2_text(
-		"ЗОЛОТАЯ БОЧКА НАЙДЕНА! +450 МОНЕТ • +1 СУНДУК БОССА • +25 HP",
-		"GOLDEN BARREL FOUND! +450 COINS • +1 BOSS CHEST • +25 HP",
-		"АЛТЫН БӨШКЕ ТАБЫЛДЫ! +450 ТИЫН • +1 БОСС САНДЫҒЫ • +25 HP"
+		"ЗОЛОТАЯ БОЧКА НАЙДЕНА! +225 МОНЕТ • +1 СУНДУК БОССА • +25 HP",
+		"GOLDEN BARREL FOUND! +225 COINS • +1 BOSS CHEST • +25 HP",
+		"АЛТЫН БӨШКЕ ТАБЫЛДЫ! +225 ТИЫН • +1 БОСС САНДЫҒЫ • +25 HP"
 	))
 	_save_progress()
 	_update_hud()
@@ -6268,14 +6270,14 @@ func _start_game() -> void:
 	if not story_mode_active:
 		max_hp *= float(ship_stats.get("hp", 1.0))
 		player.speed *= float(ship_stats.get("speed", 1.0))
-	if story_mode_active and nicholas_recruited:
+	if nicholas_recruited:
 		max_hp *= 1.0 + float(_chapter2_upgrade_level("hull")) * 0.26
 	player.set("ship_variant", applied_ship_id)
 	player.ability_activated.connect(_on_player_ability_activated)
 	player.set("max_hp", max_hp)
 	player.set("hp", max_hp)
-	player.set("chapter2_upgrade_levels", chapter2_upgrade_levels.duplicate(true) if story_mode_active else {})
-	player.set("maneuverability_multiplier", 1.0 + float(_chapter2_upgrade_level("maneuverability")) * 0.05 if story_mode_active and nicholas_recruited else 1.0)
+	player.set("chapter2_upgrade_levels", chapter2_upgrade_levels.duplicate(true) if nicholas_recruited else {})
+	player.set("maneuverability_multiplier", 1.0 + float(_chapter2_upgrade_level("maneuverability")) * 0.05 if nicholas_recruited else 1.0)
 	var ship_armor := float(ship_stats.get("armor", 0.0)) if not story_mode_active else 0.0
 	player.set("armor_reduction", clampf(minf(0.50, float(_effective_upgrade_level("armor")) * 0.05) + ship_armor, 0.0, 0.85))
 	var camera := Camera2D.new()
@@ -6315,10 +6317,10 @@ func _start_game() -> void:
 	nicholas_steam_cd = 0.0
 	nicholas_steam_trail_timer = 0.0
 	if is_instance_valid(player):
-		player.set("auto_repair_level", nicholas_auto_repair_level if story_mode_active else 0)
-		player.set("broadside_guns_installed", story_mode_active and nicholas_broadside_unlocked)
-		player.set("emergency_barrier_installed", story_mode_active and nicholas_barrier_unlocked)
-		player.set("steam_booster_installed", story_mode_active and nicholas_steam_unlocked)
+		player.set("auto_repair_level", nicholas_auto_repair_level if nicholas_recruited else 0)
+		player.set("broadside_guns_installed", nicholas_broadside_unlocked)
+		player.set("emergency_barrier_installed", nicholas_barrier_unlocked)
+		player.set("steam_booster_installed", nicholas_steam_unlocked)
 		player.set("barrier_active_timer", 0.0)
 		player.set("barrier_hp", 0.0)
 		player.set("steam_active_timer", 0.0)
@@ -6652,7 +6654,7 @@ func _build_hud() -> void:
 	ability_status_label.z_index = 21
 	battle_ui.add_child(ability_status_label)
 	shell_selector = null
-	if story_mode_active and story_mission_id >= 10:
+	if nicholas_recruited:
 		shell_selector = OptionButton.new()
 		shell_selector.name = "NicholasShellSelector"
 		shell_selector.add_item(_chapter2_text("Ядра: обычные", "Shells: standard", "Оқ: кәдімгі"), 0)
@@ -7538,8 +7540,8 @@ func _on_iron_king_defeated() -> void:
 	iron_king_defeated = true
 	iron_king_boss = null
 	chapter2_regen_collected = false
-	coins += 1500
-	_show_notification(_chapter2_text("ЖЕЛЕЗНЫЙ КОРОЛЬ ПОВЕРЖЕН! +1500 МОНЕТ • РЕГЕНЕРАЦИЯ ПОЯВИЛАСЬ", "IRON KING DEFEATED! +1500 COINS • REGENERATION DROPPED", "ТЕМІР ПАТША ЖЕҢІЛДІ! +1500 ТИЫН • ҚАЛПЫНА КЕЛУ ТҮСТІ"))
+	coins += 750
+	_show_notification(_chapter2_text("ЖЕЛЕЗНЫЙ КОРОЛЬ ПОВЕРЖЕН! +750 МОНЕТ • РЕГЕНЕРАЦИЯ ПОЯВИЛАСЬ", "IRON KING DEFEATED! +750 COINS • REGENERATION DROPPED", "ТЕМІР ПАТША ЖЕҢІЛДІ! +750 ТИЫН • ҚАЛПЫНА КЕЛУ ТҮСТІ"))
 	_spawn_powerup_at(player.global_position + Vector2(95.0, 20.0) if is_instance_valid(player) else Vector2(1440.0, 810.0), "regeneration", true)
 	_save_progress()
 	_update_hud()
@@ -7558,7 +7560,7 @@ func _on_kraken_defeated() -> void:
 	kraken_lightning_warning_remaining = 0.0
 	kraken_lightning_flash_remaining = 0.0
 	kraken_trophy_count += 1
-	run_earned_coins += 500
+	run_earned_coins += 250
 	_unlock("kraken_slayer", _t("kraken_achievement"))
 	_record_boss_defeat("kraken")
 	_show_notification(_t("kraken_retreats"))
@@ -7707,9 +7709,9 @@ func _rpc_convoy_finished(success: bool, delivered_count: int, lost_count: int) 
 
 func _show_convoy_result(success: bool) -> void:
 	if success:
-		run_earned_coins += 100 + convoy_completed * 50
+		run_earned_coins += 50 + convoy_completed * 25
 	else:
-		run_earned_coins += convoy_completed * 25
+		run_earned_coins += int(round(float(convoy_completed) * 12.5))
 	_finish_run()
 	var result_text := "КОНВОЙ ДОСТАВЛЕН! ПОБЕДА!" if success else "КОНВОЙ ПОТЕРЯН. МИССИЯ ПРОВАЛЕНА."
 	_show_notification(result_text + "  ДОСТАВЛЕНО: %d/3 • ПОТЕРЯНО: %d • ЗАРАБОТАНО: %d МОНЕТ" % [convoy_completed, convoy_lost, last_run_coins])
@@ -7890,7 +7892,7 @@ func _fire_cannon() -> void:
 	var ship_stats: Dictionary = SHIP_STATS.get(active_ship_id, SHIP_STATS["standard"])
 	var gunner_reload := maxf(0.75, 1.0 - float(_crew_bonus_level("gunner")) * 0.05)
 	var reload_factor := maxf(0.20, 1.0 - float(_effective_upgrade_level("reload")) * 0.08) * float(ship_stats.get("reload", 1.0)) * gunner_reload
-	if story_mode_active and nicholas_recruited:
+	if nicholas_recruited:
 		reload_factor *= 1.0 - float(_chapter2_upgrade_level("reload")) * 0.05
 	if active_powerups.has("rapid_reload"):
 		reload_factor *= 0.5
@@ -7901,8 +7903,8 @@ func _fire_cannon() -> void:
 	var side := forward.rotated(PI / 2.0)
 	var projectile_scale := 1.5 if permanent_boosts.has("big_shells") else 1.0
 	var muzzle_offsets: Array[Vector2] = [Vector2.ZERO]
-	var has_martin_double := story_mode_active and martin_double_cannon_unlocked
-	var has_martin_ricochet := story_mode_active and martin_ricochet_unlocked
+	var has_martin_double := martin_double_cannon_unlocked
+	var has_martin_ricochet := martin_ricochet_unlocked
 	if permanent_boosts.has("triple_cannon") and (permanent_boosts.has("double_cannon") or has_martin_double):
 		muzzle_offsets = [-side * 18.0, Vector2.ZERO, side * 18.0]
 	elif permanent_boosts.has("double_cannon") or has_martin_double:
@@ -7917,7 +7919,7 @@ func _fire_cannon() -> void:
 		shot.global_position = shot_position
 		shot.direction = forward
 		shot.size_multiplier = projectile_scale
-		shot.shell_type = selected_shell_type if nicholas_recruited and story_mode_active and story_mission_id >= 10 else "standard"
+		shot.shell_type = selected_shell_type if nicholas_recruited else "standard"
 		var shell_colors := {"standard":Color("#42d7c9"), "electric":Color("#64dfff"), "explosive":Color("#ff9b48"), "smoke":Color("#bfc8c8")}
 		var ricochet_active: bool = permanent_boosts.has("ricochet_core") or has_martin_ricochet
 		shot.shell_color = Color("#4acfff") if ricochet_active else shell_colors.get(shot.shell_type, Color("#42d7c9"))
@@ -7926,7 +7928,7 @@ func _fire_cannon() -> void:
 		var first_mate_dmg := 1.0 + float(_crew_bonus_level("first_mate")) * 0.06
 		var ability_dmg := 1.65 if (active_ship_id == "royal_frigate" and float(player.get("ability_active_timer")) > 0.0) else 1.0
 		shot.frost_slow_duration = 4.0 if (active_ship_id == "ice_blade" and float(player.get("ability_active_timer")) > 0.0) else 0.0
-		var chapter2_cannon_bonus := 1.0 + float(_chapter2_upgrade_level("cannons")) * 0.05 if story_mode_active and nicholas_recruited else 1.0
+		var chapter2_cannon_bonus := 1.0 + float(_chapter2_upgrade_level("cannons")) * 0.05 if nicholas_recruited else 1.0
 		shot.damage_multiplier = (2.0 if active_powerups.has("powerful_core") else 1.0) * (1.0 + float(_effective_upgrade_level("cannons")) * 0.10) * chapter2_cannon_bonus * float(ship_stats.get("damage", 1.0)) * first_mate_dmg * ability_dmg * (0.55 if story_mode_active and story_mission_id < 10 else 1.0)
 		shot.z_index = 9
 		game_layer.add_child(shot)
@@ -8093,7 +8095,7 @@ func _on_treasure_collected(pos: Vector2, apply_local_benefits: bool = true) -> 
 	run_chests += 1
 	total_chests += 1
 	if not story_mode_active and game_mode_id == "voyage" and (not network_mode_enabled or network_is_server):
-		var chest_coins := 15 + mini(voyage * 2, 35)
+		var chest_coins := maxi(1, int(round(float(15 + mini(voyage * 2, 35)) * 0.5)))
 		if _has_coin_multiplier():
 			chest_coins *= 2
 		run_earned_coins += chest_coins
@@ -8205,6 +8207,7 @@ func _on_enemy_killed(pos: Vector2, enemy_type: int) -> void:
 			kill_coins += 10
 		elif enemy_type in [4, 25, 26, 27, 28]:
 			kill_coins = 150 + tier * 5
+		kill_coins = maxi(1, int(round(float(kill_coins) * 0.5)))
 		if _has_coin_multiplier():
 			kill_coins *= 2
 		run_earned_coins += kill_coins
@@ -8392,7 +8395,7 @@ func _update_hud() -> void:
 		else:
 			mobile_ability_button.visible = false
 	if is_instance_valid(shell_selector):
-		shell_selector.visible = nicholas_recruited and story_mode_active and story_mission_id >= 10
+		shell_selector.visible = nicholas_recruited
 		shell_selector.disabled = not nicholas_recruited
 	if is_instance_valid(kraken_health_panel):
 		var show_kraken := story_mode_active and story_mission_id == 9 and kraken_boss_spawned and not kraken_defeated and is_instance_valid(kraken_boss)
@@ -9178,7 +9181,7 @@ func _chapter2_upgrade_level(key: String) -> int:
 	return clampi(int(chapter2_upgrade_levels.get(key, 0)), 0, 5)
 
 func _chapter2_upgrade_cost(key: String, level: int) -> int:
-	var base_cost := int(CH2_UPGRADE_BASE_COSTS.get(key, 250))
+	var base_cost := int(CH2_UPGRADE_BASE_COSTS.get(key, 500))
 	return base_cost * (level + 1)
 
 func _chapter2_bonus_text(key: String, level: int) -> String:
@@ -9351,8 +9354,8 @@ func _show_chapter2_upgrade_menu() -> void:
 			var req_missions := [21, 24, 26]
 			var req_m: int = req_missions[nicholas_auto_repair_level]
 			if story_completed_missions >= req_m:
-				var ar_btn := _create_styled_button(_chapter2_text("УСТАНОВИТЬ УР. %d • 750 МОНЕТ" % (nicholas_auto_repair_level + 1), "INSTALL LV %d • 750 COINS" % (nicholas_auto_repair_level + 1), "%d-ДЕҢГЕЙДІ ОРНАТУ • 750 ТИЫН" % (nicholas_auto_repair_level + 1)), _buy_nicholas_auto_repair, true, 38.0)
-				ar_btn.disabled = coins < 750
+				var ar_btn := _create_styled_button(_chapter2_text("УСТАНОВИТЬ УР. %d • 1500 МОНЕТ" % (nicholas_auto_repair_level + 1), "INSTALL LV %d • 1500 COINS" % (nicholas_auto_repair_level + 1), "%d-ДЕҢГЕЙДІ ОРНАТУ • 1500 ТИЫН" % (nicholas_auto_repair_level + 1)), _buy_nicholas_auto_repair, true, 38.0)
+				ar_btn.disabled = coins < 1500
 				ar_box.add_child(ar_btn)
 			else:
 				var req_lbl := Label.new()
@@ -9511,13 +9514,13 @@ func _build_nicholas_invention_buttons() -> void:
 	nicholas_hud_broadside_btn = null
 	nicholas_hud_barrier_btn = null
 	nicholas_hud_steam_btn = null
-	if story_mode_active and nicholas_broadside_unlocked:
+	if nicholas_broadside_unlocked:
 		nicholas_hud_broadside_btn = _make_invention_hud_button("", Vector2(base_x, base_y + step_y * float(idx)), Vector2(btn_w, btn_h), Color("#ffcf87"), _activate_nicholas_broadside)
 		idx += 1
-	if story_mode_active and nicholas_barrier_unlocked:
+	if nicholas_barrier_unlocked:
 		nicholas_hud_barrier_btn = _make_invention_hud_button("", Vector2(base_x, base_y + step_y * float(idx)), Vector2(btn_w, btn_h), Color("#7deaff"), _activate_nicholas_barrier)
 		idx += 1
-	if story_mode_active and nicholas_steam_unlocked:
+	if nicholas_steam_unlocked:
 		nicholas_hud_steam_btn = _make_invention_hud_button("", Vector2(base_x, base_y + step_y * float(idx)), Vector2(btn_w, btn_h), Color("#9ef7c8"), _activate_nicholas_steam)
 	_update_nicholas_invention_buttons()
 
@@ -9554,7 +9557,7 @@ func _update_nicholas_invention_buttons() -> void:
 			nicholas_hud_steam_btn.disabled = false
 
 func _activate_nicholas_broadside() -> void:
-	if not story_mode_active or not nicholas_broadside_unlocked or not game_active or get_tree().paused or story_dialogue_active:
+	if not nicholas_broadside_unlocked or not game_active or get_tree().paused or story_dialogue_active:
 		return
 	if nicholas_broadside_cd > 0.0 or not is_instance_valid(player) or not is_instance_valid(game_layer):
 		return
@@ -9594,7 +9597,7 @@ func _activate_nicholas_broadside() -> void:
 	_update_nicholas_invention_buttons()
 
 func _activate_nicholas_barrier() -> void:
-	if not story_mode_active or not nicholas_barrier_unlocked or not game_active or get_tree().paused or story_dialogue_active:
+	if not nicholas_barrier_unlocked or not game_active or get_tree().paused or story_dialogue_active:
 		return
 	if nicholas_barrier_active > 0.0 or nicholas_barrier_cd > 0.0 or not is_instance_valid(player):
 		return
@@ -9623,7 +9626,7 @@ func _on_nicholas_barrier_broken() -> void:
 	_update_nicholas_invention_buttons()
 
 func _activate_nicholas_steam() -> void:
-	if not story_mode_active or not nicholas_steam_unlocked or not game_active or get_tree().paused or story_dialogue_active:
+	if not nicholas_steam_unlocked or not game_active or get_tree().paused or story_dialogue_active:
 		return
 	if nicholas_steam_active > 0.0 or nicholas_steam_cd > 0.0 or not is_instance_valid(player):
 		return
@@ -9640,10 +9643,10 @@ func _buy_nicholas_auto_repair() -> void:
 	var req_missions := [21, 24, 26]
 	if story_completed_missions < int(req_missions[nicholas_auto_repair_level]):
 		return
-	if coins < 750:
-		_show_notification(_chapter2_text("Недостаточно монет (нужно 750).", "Not enough coins (750 required).", "Тиын жеткіліксіз (750 керек)."))
+	if coins < 1500:
+		_show_notification(_chapter2_text("Недостаточно монет (нужно 1500).", "Not enough coins (1500 required).", "Тиын жеткіліксіз (1500 керек)."))
 		return
-	coins -= 750
+	coins -= 1500
 	nicholas_auto_repair_level += 1
 	_play_sfx("res://audio/sfx_workshop.ogg", -6.0)
 	_save_progress()
@@ -10364,7 +10367,7 @@ func _check_chapter3_objective(target: int) -> void:
 			return
 		if run_kills >= target and story_spawn_queue.is_empty() and get_tree().get_nodes_in_group("enemy_ships").is_empty():
 			if chapter3_convoy_completed + chapter3_convoy_lost >= chapter3_convoy_target and chapter3_convoy_completed >= 1:
-				run_earned_coins += chapter3_convoy_completed * 100
+				run_earned_coins += chapter3_convoy_completed * 50
 				if chapter3_pending_research_dialogue != story_mission_id:
 					chapter3_pending_research_dialogue = story_mission_id
 					_start_story_dialogue_lines(Chapter3Data.scene_dialogue(story_mission_id, "s3", language), "ch3_post_scene_done")
@@ -10422,7 +10425,7 @@ func _spawn_iron_king_v2_boss() -> void:
 func _on_iron_king_v2_defeated() -> void:
 	_record_boss_defeat("iron_king_v2")
 	chapter3_iron_king_v2_defeated = true
-	run_earned_coins += 1200
+	run_earned_coins += 600
 	_start_story_dialogue_lines(Chapter3Data.scene_dialogue(25, "s4", language), "ch3_post_scene_done")
 
 func _spawn_overlord_boss() -> void:
@@ -10444,7 +10447,7 @@ func _spawn_overlord_boss() -> void:
 func _on_overlord_defeated() -> void:
 	_record_boss_defeat("overlord")
 	chapter3_overlord_defeated = true
-	run_earned_coins += 2000
+	run_earned_coins += 1000
 	_start_story_dialogue_lines(Chapter3Data.scene_dialogue(27, "s3_4", language), "ch3_post_scene_done")
 
 func _on_ch3_boss_player_hit(_amount: float) -> void:
@@ -10510,8 +10513,8 @@ func _show_martin_workshop_menu() -> void:
 		dc_ok.add_theme_color_override("font_color", Color("#75e1ae"))
 		dc_box.add_child(dc_ok)
 	else:
-		var dc_btn := _create_styled_button(_chapter2_text("КУПИТЬ • 1000 МОНЕТ", "BUY • 1000 COINS", "САТЫП АЛУ • 1000 ТИЫН"), _buy_martin_double_cannon, true, 38.0)
-		dc_btn.disabled = coins < 1000
+		var dc_btn := _create_styled_button(_chapter2_text("КУПИТЬ • 2000 МОНЕТ", "BUY • 2000 COINS", "САТЫП АЛУ • 2000 ТИЫН"), _buy_martin_double_cannon, true, 38.0)
+		dc_btn.disabled = coins < 2000
 		dc_box.add_child(dc_btn)
 
 	# Ricochet card
@@ -10554,8 +10557,8 @@ func _show_martin_workshop_menu() -> void:
 		rc_ok.add_theme_color_override("font_color", Color("#75e1ae"))
 		rc_box.add_child(rc_ok)
 	else:
-		var rc_btn := _create_styled_button(_chapter2_text("КУПИТЬ • 1000 МОНЕТ", "BUY • 1000 COINS", "САТЫП АЛУ • 1000 ТИЫН"), _buy_martin_ricochet, true, 38.0)
-		rc_btn.disabled = coins < 1000
+		var rc_btn := _create_styled_button(_chapter2_text("КУПИТЬ • 2000 МОНЕТ", "BUY • 2000 COINS", "САТЫП АЛУ • 2000 ТИЫН"), _buy_martin_ricochet, true, 38.0)
+		rc_btn.disabled = coins < 2000
 		rc_box.add_child(rc_btn)
 
 	_add_menu_button(_t("back"), _show_campaign)
@@ -10564,10 +10567,10 @@ func _show_martin_workshop_menu() -> void:
 func _buy_martin_double_cannon() -> void:
 	if not martin_recruited or martin_double_cannon_unlocked:
 		return
-	if coins < 1000:
-		_show_notification(_chapter2_text("Недостаточно монет (нужно 1000).", "Not enough coins (1000 required).", "Тиын жеткіліксіз (1000 керек)."))
+	if coins < 2000:
+		_show_notification(_chapter2_text("Недостаточно монет (нужно 2000).", "Not enough coins (2000 required).", "Тиын жеткіліксіз (2000 керек)."))
 		return
-	coins -= 1000
+	coins -= 2000
 	martin_double_cannon_unlocked = true
 	_play_sfx("res://audio/sfx_workshop.ogg", -6.0)
 	_save_progress()
@@ -10577,10 +10580,10 @@ func _buy_martin_double_cannon() -> void:
 func _buy_martin_ricochet() -> void:
 	if not martin_recruited or martin_ricochet_unlocked:
 		return
-	if coins < 1000:
-		_show_notification(_chapter2_text("Недостаточно монет (нужно 1000).", "Not enough coins (1000 required).", "Тиын жеткіліксіз (1000 керек)."))
+	if coins < 2000:
+		_show_notification(_chapter2_text("Недостаточно монет (нужно 2000).", "Not enough coins (2000 required).", "Тиын жеткіліксіз (2000 керек)."))
 		return
-	coins -= 1000
+	coins -= 2000
 	martin_ricochet_unlocked = true
 	_play_sfx("res://audio/sfx_workshop.ogg", -6.0)
 	_save_progress()
