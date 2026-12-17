@@ -45,10 +45,10 @@ jobs:
           mkdir -p ipa_out/Payload
           cp -R "$APP_PATH" ipa_out/Payload/
           cd ipa_out
-          zip -qry ../PirateSea-0.45.0-unsigned.ipa Payload
+          zip -qry ../PirateSea-0.46.0-unsigned.ipa Payload
 
       - name: Upload .ipa Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PirateSea-0.45.0-unsigned-ipa
-          path: PirateSea-0.45.0-unsigned.ipa
+          name: PirateSea-0.46.0-unsigned-ipa
+          path: PirateSea-0.46.0-unsigned.ipa

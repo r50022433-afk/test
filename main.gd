@@ -16,6 +16,7 @@ const LivingOceanScript = preload("res://living_ocean.gd")
 const WhirlpoolEventScript = preload("res://whirlpool_event.gd")
 const GoldenBarrelScript = preload("res://golden_barrel.gd")
 const AchievementToastScript = preload("res://achievement_toast.gd")
+const NewModesControllerScript = preload("res://new_modes_controller.gd")
 const TouchScrollScript = preload("res://touch_scroll.gd")
 const VirtualJoystickScript = preload("res://virtual_joystick.gd")
 const ScreenFxScript = preload("res://screen_fx.gd")
@@ -134,7 +135,7 @@ const TEXT := {
 		"network_error":"NETWORK ERROR",
 		"network_hint":"HOTSPOT / SAME WI-FI: connect both devices to the same network. The host creates a room; the guest enters the host LAN IP below. If room-code discovery fails, use the IP address. For different networks, use a VPN.",
 		"cancel":"CANCEL",
-		"version_title":"PIRATE SEA 0.40.0 PRE-RELEASE 4 — ACHIEVEMENT AND EVENT", "convoy_1":"First Escort — play Convoy Escort 1 time", "convoy_3":"Caravan Guard — play Convoy Escort 3 times", "convoy_5":"Sea Defender — play Convoy Escort 5 times", "convoy_10":"Convoy Veteran — play Convoy Escort 10 times", "convoy_25":"Master of the Trade Strait — play Convoy Escort 25 times",
+		"version_title":"PIRATE SEA 0.46.0 PRE-RELEASE 4 — ACHIEVEMENT AND EVENT", "convoy_1":"First Escort — play Convoy Escort 1 time", "convoy_3":"Caravan Guard — play Convoy Escort 3 times", "convoy_5":"Sea Defender — play Convoy Escort 5 times", "convoy_10":"Convoy Veteran — play Convoy Escort 10 times", "convoy_25":"Master of the Trade Strait — play Convoy Escort 25 times", "pvp_first_battle":"First Duel — complete 1 PvP match", "pvp_first_win":"Broadside Champion — win your first PvP match", "pvp_10_wins":"Admiral of the Arena — win 10 PvP matches", "pvp_25_kills":"Fleet Breaker — sink 25 ships in PvP", "hunt_first_boss":"Abyss Hunter — defeat your first sea monster", "hunt_3_bosses":"Tidebreaker — defeat 3 sea monsters", "hunt_10_bosses":"Kraken Bane — defeat 10 sea monsters", "hunt_abyssal_legend":"Abyssal Legend — defeat 25 sea monsters", "last_first_win":"Last Flag — win Last Captain once", "last_3_wins":"Crimson Survivor — win Last Captain 3 times", "last_10_wins":"Survivor King — win Last Captain 10 times", "last_25_wins":"Lord of the Last Sea — win Last Captain 25 times",
 		"last_run":"Last voyage — wave %d, ships %d, chests %d, coins %d",
 		"upgrade_hull":"Reinforced Hull",
 		"upgrade_cannons":"Improved Cannons",
@@ -212,7 +213,7 @@ const TEXT := {
 		"network_error":"ОШИБКА СЕТИ",
 		"network_hint":"ТОЧКА ДОСТУПА / ОДИН WI-FI: подключи оба устройства к одной сети. Хост создаёт комнату, второй игрок вводит локальный IP хоста ниже. Если поиск по коду не сработал, используй IP. Для разных сетей нужен VPN.",
 		"cancel":"ОТМЕНА",
-		"version_title":"PIRATE SEA 0.40.0 PRE-RELEASE 4 — ACHIEVEMENT AND EVENT", "convoy_1":"Первый эскорт — сыграть в Охрану конвоя 1 раз", "convoy_3":"Страж каравана — сыграть в Охрану конвоя 3 раза", "convoy_5":"Защитник морей — сыграть в Охрану конвоя 5 раз", "convoy_10":"Ветеран конвоя — сыграть в Охрану конвоя 10 раз", "convoy_25":"Мастер торгового пролива — сыграть в Охрану конвоя 25 раз",
+		"version_title":"PIRATE SEA 0.46.0 PRE-RELEASE 4 — ACHIEVEMENT AND EVENT", "convoy_1":"Первый эскорт — сыграть в Охрану конвоя 1 раз", "convoy_3":"Страж каравана — сыграть в Охрану конвоя 3 раза", "convoy_5":"Защитник морей — сыграть в Охрану конвоя 5 раз", "convoy_10":"Ветеран конвоя — сыграть в Охрану конвоя 10 раз", "convoy_25":"Мастер торгового пролива — сыграть в Охрану конвоя 25 раз", "pvp_first_battle":"Первый вызов — завершить 1 PvP-матч", "pvp_first_win":"Мастер залпа — одержать первую победу в PvP", "pvp_10_wins":"Адмирал арены — одержать 10 побед в PvP", "pvp_25_kills":"Разрушитель флота — потопить 25 кораблей в PvP", "hunt_first_boss":"Охотник на бездну — победить первое морское чудовище", "hunt_3_bosses":"Покоритель приливов — победить 3 морских чудовища", "hunt_10_bosses":"Гроза Кракена — победить 10 морских чудовищ", "hunt_abyssal_legend":"Легенда бездны — победить 25 морских чудовищ", "last_first_win":"Последний флаг — победить в режиме «Последний капитан» 1 раз", "last_3_wins":"Багровый выживший — победить в режиме «Последний капитан» 3 раза", "last_10_wins":"Король выживших — победить в режиме «Последний капитан» 10 раз", "last_25_wins":"Владыка последнего моря — победить в режиме «Последний капитан» 25 раз",
 		"last_run":"Последний заплыв — волна %d, кораблей %d, сундуков %d, монет %d",
 		"upgrade_hull":"Укреплённый корпус",
 		"upgrade_cannons":"Улучшенные пушки",
@@ -348,7 +349,7 @@ const TEXT := {
 		"network_error":"ЖЕЛІ ҚАТЕСІ",
 		"network_hint":"КІРУ НҮКТЕСІ / БІР WI-FI: екі құрылғыны бір желіге қос. Хост бөлме ашады, екінші ойыншы төменде хосттың жергілікті IP-ін енгізеді. Код бойынша табу істемесе, IP қолдан. Басқа желілер үшін VPN қажет.",
 		"cancel":"БАС ТАРТУ",
-		"version_title":"PIRATE SEA 0.40.0 PRE-RELEASE 4 — ACHIEVEMENT AND EVENT", "convoy_1":"Алғашқы эскорт — Конвойды қорғауда 1 рет ойнау", "convoy_3":"Керуен күзетшісі — Конвойды қорғауда 3 рет ойнау", "convoy_5":"Теңіз қорғаушысы — Конвойды қорғауда 5 рет ойнау", "convoy_10":"Конвой ардагері — Конвойды қорғауда 10 рет ойнау", "convoy_25":"Сауда бұғазының шебері — Конвойды қорғауда 25 рет ойнау",
+		"version_title":"PIRATE SEA 0.46.0 PRE-RELEASE 4 — ACHIEVEMENT AND EVENT", "convoy_1":"Алғашқы эскорт — Конвойды қорғауда 1 рет ойнау", "convoy_3":"Керуен күзетшісі — Конвойды қорғауда 3 рет ойнау", "convoy_5":"Теңіз қорғаушысы — Конвойды қорғауда 5 рет ойнау", "convoy_10":"Конвой ардагері — Конвойды қорғауда 10 рет ойнау", "convoy_25":"Сауда бұғазының шебері — Конвойды қорғауда 25 рет ойнау", "pvp_first_battle":"Алғашқы шақыру — PvP матчында 1 рет ойнау", "pvp_first_win":"Дүркін шебері — PvP режимінде алғаш рет жеңу", "pvp_10_wins":"Арена адмиралы — PvP режимінде 10 рет жеңу", "pvp_25_kills":"Флотты талқандаушы — PvP режимінде 25 кеме батыр", "hunt_first_boss":"Тұңғиық аңшысы — алғашқы теңіз құбыжығын жеңу", "hunt_3_bosses":"Толқын бағындырушы — 3 теңіз құбыжығын жеңу", "hunt_10_bosses":"Кракен жауы — 10 теңіз құбыжығын жеңу", "hunt_abyssal_legend":"Тұңғиық аңызы — 25 теңіз құбыжығын жеңу", "last_first_win":"Соңғы ту — «Соңғы капитан» режимінде 1 рет жеңу", "last_3_wins":"Қызыл тірі қалған — «Соңғы капитан» режимінде 3 рет жеңу", "last_10_wins":"Тірі қалғандар патшасы — «Соңғы капитан» режимінде 10 рет жеңу", "last_25_wins":"Соңғы теңіз әміршісі — «Соңғы капитан» режимінде 25 рет жеңу",
 		"last_run":"Соңғы сапар — толқын %d, кеме %d, сандық %d, тиын %d",
 		"upgrade_hull":"Бекітілген корпус",
 		"upgrade_cannons":"Жақсартылған зеңбіректер",
@@ -582,7 +583,18 @@ var promo_imba_redeemed := false
 var promo_many_money_uses := 0
 # Story campaign state. Progress is stored separately from endless-voyage records.
 var story_mode_active := false
-var game_mode_id := "voyage" # voyage | convoy
+var game_mode_id := "voyage" # voyage | convoy | pvp | hunt | last_captain
+var new_modes_controller: Node
+var new_mode_results_overlay: Control
+var new_mode_stats: Dictionary = {
+	"pvp_matches": 0,
+	"pvp_wins": 0,
+	"pvp_kills": 0,
+	"hunt_runs": 0,
+	"hunt_bosses": 0,
+	"last_matches": 0,
+	"last_wins": 0
+}
 var network_selected_mode := "voyage"
 var network_mode_option: OptionButton
 var network_story_mission_option: OptionButton
@@ -822,6 +834,10 @@ func _ready() -> void:
 	multiplayer.connected_to_server.connect(_on_network_connected_to_server)
 	multiplayer.connection_failed.connect(_on_network_connection_failed)
 	multiplayer.server_disconnected.connect(_on_network_server_disconnected)
+	new_modes_controller = NewModesControllerScript.new()
+	new_modes_controller.name = "NewModesController"
+	new_modes_controller.set("game", self)
+	add_child(new_modes_controller)
 	_show_main_menu()
 
 func _notification(what: int) -> void:
@@ -891,7 +907,7 @@ func _process(delta: float) -> void:
 	var world_authority := not network_mode_enabled or network_is_server
 	if world_authority:
 		var chapter1_story := story_mode_active
-		if not chapter1_story:
+		if not chapter1_story and game_mode_id not in ["pvp", "last_captain"]:
 			sea_event_timer -= delta
 			if active_event != "":
 				event_remaining -= delta
@@ -912,11 +928,11 @@ func _process(delta: float) -> void:
 			spawn_interval *= 0.78
 		if game_mode_id == "convoy":
 			spawn_interval = maxf(2.4, 4.6 - float(voyage - 1) * 0.08)
-		if not story_mode_active and spawn_timer >= maxf(1.5, 3.5 - float(voyage - 1) * 0.10):
+		if not story_mode_active and game_mode_id not in ["pvp", "last_captain"] and spawn_timer >= maxf(1.5, 3.5 - float(voyage - 1) * 0.10):
 			spawn_timer = 0.0
 			if get_tree().get_nodes_in_group("treasures").size() < 5:
 				_spawn_treasure()
-		if nicholas_recruited and nicholas_auto_repair_level > 0 and not story_dialogue_active and is_instance_valid(player):
+		if _chapter2_system_active() and nicholas_auto_repair_level > 0 and not story_dialogue_active and is_instance_valid(player):
 			var ar_max := float(player.get("max_hp"))
 			if player_hp > 0.0 and player_hp < ar_max:
 				var ar_intervals := [0.0, 3.0, 2.0, 1.0]
@@ -957,6 +973,8 @@ func _process(delta: float) -> void:
 					for _story_spawn in range(story_group_count):
 						var next_kind: int = story_spawn_queue.pop_front()
 						_spawn_enemy_of_kind(next_kind)
+		elif game_mode_id in ["pvp", "hunt", "last_captain"]:
+			pass # Dedicated modes use player-versus-player logic or the synchronized Kraken boss.
 		else:
 			var enemy_limit := mini(12 + (voyage - 1) * 2 + (3 if voyage <= 10 else 0), 36)
 			if game_mode_id == "convoy":
@@ -987,14 +1005,17 @@ func _process(delta: float) -> void:
 			player_name_label.global_position = player.global_position + Vector2(-72.0, -78.0)
 		player_hp = float(player.get("hp"))
 		if player_hp <= 0.0:
-			_show_defeat_menu()
-			return
+			if network_mode_enabled and game_mode_id in ["pvp", "last_captain", "hunt"]:
+				player.set("movement_locked", true)
+			else:
+				_show_defeat_menu()
+				return
 	if world_authority:
 		if story_mode_active:
 			if not story_dialogue_active and powerup_spawn_timer >= 8.0:
 				powerup_spawn_timer = 0.0
 				_spawn_story_regeneration_powerup()
-		elif not story_mode_active and powerup_spawn_timer >= 7.0:
+		elif not story_mode_active and game_mode_id not in ["pvp", "last_captain"] and powerup_spawn_timer >= 7.0:
 			powerup_spawn_timer = 0.0
 			if get_tree().get_nodes_in_group("powerups").size() < 4:
 				_spawn_powerup()
@@ -1014,7 +1035,7 @@ func _process(delta: float) -> void:
 		var crew_armor_bonus := float(_crew_bonus_level("cook")) * 0.04
 		var crew_regen_rate := float(_crew_bonus_level("doctor")) * 0.8
 		var crew_headwind_resist := clampf(1.0 - float(_crew_bonus_level("boatswain")) * 0.12, 0.35, 1.0)
-		var chapter2_boost_active := nicholas_recruited
+		var chapter2_boost_active := _chapter2_system_active()
 		var current_speed := 220.0 * (1.0 + float(_effective_upgrade_level("sails")) * 0.05) * crew_speed_mult
 		if chapter2_boost_active:
 			current_speed *= 1.0 + float(_chapter2_upgrade_level("sails")) * 0.05
@@ -1030,26 +1051,26 @@ func _process(delta: float) -> void:
 		var active_player_ship_stats: Dictionary = SHIP_STATS.get(active_player_ship_id, SHIP_STATS["standard"])
 		current_speed *= float(active_player_ship_stats.get("speed", 1.0))
 		player.set("speed", current_speed)
-		var max_player_hp := 50.0 if story_mode_active else (100.0 + float(_effective_upgrade_level("hull")) * 15.0) * float(active_player_ship_stats.get("hp", 1.0)) * crew_hp_mult
+		var max_player_hp: float = 50.0 if story_mode_active else (100.0 + float(_effective_upgrade_level("hull")) * 15.0) * float(active_player_ship_stats.get("hp", 1.0)) * crew_hp_mult
 		if chapter2_boost_active:
 			max_player_hp *= 1.0 + float(_chapter2_upgrade_level("hull")) * 0.26
 		player.set("max_hp", max_player_hp)
 		player.set("maneuverability_multiplier", 1.0 + float(_chapter2_upgrade_level("maneuverability")) * 0.05 if chapter2_boost_active else 1.0)
-		player.set("chapter2_upgrade_levels", chapter2_upgrade_levels.duplicate(true))
+		player.set("chapter2_upgrade_levels", chapter2_upgrade_levels.duplicate(true) if _chapter2_system_active() else {})
 		if crew_regen_rate > 0.0 and float(player.get("hp")) > 0.0 and float(player.get("hp")) < max_player_hp:
 			player.set("hp", minf(max_player_hp, float(player.get("hp")) + crew_regen_rate * delta))
 		if float(player.get("hp")) > max_player_hp:
 			player.set("hp", max_player_hp)
 		player_hp = float(player.get("hp"))
-		var ship_armor_bonus := 0.0 if story_mode_active else float(active_player_ship_stats.get("armor", 0.0))
+		var ship_armor_bonus: float = 0.0 if story_mode_active else float(active_player_ship_stats.get("armor", 0.0))
 		var armor_total := minf(0.50, float(_effective_upgrade_level("armor")) * 0.05) + ship_armor_bonus + crew_armor_bonus + (0.5 if active_powerups.has("protective_hull") else 0.0)
 		player.set("armor_reduction", clampf(armor_total, 0.0, 0.85))
 		player.set("invincible", active_powerups.has("invincibility"))
 		player.set("can_collect_double_cannon", not permanent_boosts.has("double_cannon"))
-		player.set("auto_repair_level", nicholas_auto_repair_level if nicholas_recruited else 0)
-		player.set("broadside_guns_installed", nicholas_broadside_unlocked)
-		player.set("emergency_barrier_installed", nicholas_barrier_unlocked)
-		player.set("steam_booster_installed", nicholas_steam_unlocked)
+		player.set("auto_repair_level", nicholas_auto_repair_level if _chapter2_system_active() else 0)
+		player.set("broadside_guns_installed", nicholas_broadside_unlocked if _chapter2_system_active() else false)
+		player.set("emergency_barrier_installed", nicholas_barrier_unlocked if _chapter2_system_active() else false)
+		player.set("steam_booster_installed", nicholas_steam_unlocked if _chapter2_system_active() else false)
 		player.set("steam_speed_mult", NICHOLAS_STEAM_SPEED_MULT)
 		if nicholas_broadside_cd > 0.0:
 			nicholas_broadside_cd = maxf(0.0, nicholas_broadside_cd - delta)
@@ -1177,7 +1198,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("repair_convoy"):
 		if game_mode_id == "convoy" and convoy_repairs_remaining > 0:
 			_try_repair_convoy()
-		elif nicholas_broadside_unlocked:
+		elif _chapter2_system_active() and nicholas_broadside_unlocked:
 			_activate_nicholas_broadside()
 		else:
 			_activate_player_ability()
@@ -1552,7 +1573,7 @@ func _show_play_section() -> void:
 
 func _show_what_is_new() -> void:
 	_clear_menu()
-	_make_title("PIRATE SEA 0.40.0 PRE-RELEASE 4 — ACHIEVEMENT AND EVENT")
+	_make_title("PIRATE SEA 0.46.0 PRE-RELEASE 4 — ACHIEVEMENT AND EVENT")
 	_add_info_line(_chapter2_text("• Сетевая синхронизация новых событий (Водоворот, Густой туман, Золотая бочка) для всех игроков", "• Full multiplayer sync for Whirlpool, Dense Fog, and Golden Barrel events", "• Барлық ойыншыларға арналған жаңа теңіз оқиғаларын (Иірім, Тұман, Алтын бөшке) желілік синхрондау"), Color("#ffe49e"))
 	_add_info_line(_chapter2_text("• 5 новых достижений за Охрану конвоя (1, 3, 5, 10 и 25 игр) с иконками и 8-сек. уведомлениями", "• 5 new Convoy Escort achievements (1, 3, 5, 10, 25 games) with icons and 8s toasts", "• Конвойды қорғау үшін 5 жаңа жетістік (1, 3, 5, 10, 25 ойын) және 8 сек. хабарламалар"), Color("#d9e9e5"))
 	_add_info_line(_chapter2_text("• Полноэкранный густой туман, боковые кнопки и компактная панель напарника на телефоне", "• Full-screen Dense Fog, side-aligned mobile controls, and compact teammate panel", "• Толық экранды қою тұман, бүйірлік батырмалар және шағын серіктес тақтасы"), Color("#d9e9e5"))
@@ -1860,30 +1881,71 @@ func _show_game_modes() -> void:
 	_make_title(_t("mode_select"))
 	_add_menu_button(_t("mode_voyage"), _start_voyage_game, "icon_voyage")
 	_add_menu_button(_t("mode_convoy"), _show_convoy_briefing, "icon_convoy")
-	_add_menu_button("НАЗАД", _show_play_section)
-
+	_add_menu_button(_chapter2_text("⚔  PvP-СРАЖЕНИЯ", "⚔  PvP BATTLES", "⚔  PvP ШАЙҚАСЫ"), func(): _show_new_mode_briefing("pvp"))
+	_add_menu_button(_chapter2_text("🐙  ОХОТА НА ЧУДОВИЩ", "🐙  MONSTER HUNT", "🐙  ҚҰБЫЖЫҚ АҢШЫЛЫҒЫ"), func(): _show_new_mode_briefing("hunt"))
+	_add_menu_button(_chapter2_text("👑  ПОСЛЕДНИЙ КАПИТАН", "👑  LAST CAPTAIN", "👑  СОҢҒЫ КАПИТАН"), func(): _show_new_mode_briefing("last_captain"))
+	_add_menu_button(_t("back"), _show_play_section)
 
 func _show_convoy_briefing() -> void:
 	_clear_menu()
 	_make_title(_t("mode_convoy"))
-	_add_info_line("Сопроводи три торговых корабля через опасный участок моря.", Color("#e8f4ff"))
-	_add_info_line("Победа: до пункта назначения должны добраться минимум 2 корабля из 3.", Color("#ffe49e"))
-	_add_info_line("У каждого судна отдельный запас прочности и своя скорость.", Color("#d9e9e5"))
-	_add_info_line("Подойди к повреждённому кораблю на расстояние до 185 единиц и нажми R: ремонт восстановит 60 HP.", Color("#a8e6ff"))
-	_add_info_line("На весь рейс есть 3 ремонта. Перезарядка между ними — 12 секунд.", Color("#a8e6ff"))
-	_add_info_line("Режим доступен одному игроку и в сетевой комнате.", Color("#d9e9e5"))
-	_add_menu_button("НАЧАТЬ СОПРОВОЖДЕНИЕ", _start_convoy_game)
-	_add_menu_button("НАЗАД", _show_game_modes)
+	_add_info_line(_chapter2_text("Сопроводи три торговых корабля через опасный участок моря.", "Escort three merchant ships through a dangerous stretch of sea.", "Үш сауда кемесін қауіпті теңіз бөлігі арқылы алып өт."), Color("#e8f4ff"))
+	_add_info_line(_chapter2_text("Победа: до пункта назначения должны добраться минимум 2 корабля из 3.", "Victory: at least 2 of the 3 ships must reach the destination.", "Жеңіс: 3 кеменің кемінде 2-еуі межеге жетуі керек."), Color("#ffe49e"))
+	_add_info_line(_chapter2_text("У каждого судна отдельный запас прочности и своя скорость.", "Each vessel has its own hull strength and speed.", "Әр кеменің беріктігі мен жылдамдығы бөлек."), Color("#d9e9e5"))
+	_add_info_line(_chapter2_text("Подойди к повреждённому кораблю на расстояние до 185 единиц и нажми R: ремонт восстановит 60 HP.", "Move within 185 units of a damaged ship and press R: repair restores 60 HP.", "Зақымдалған кемеге 185 бірлікке дейін жақындап, R бас: жөндеу 60 HP қалпына келтіреді."), Color("#a8e6ff"))
+	_add_info_line(_chapter2_text("На весь рейс есть 3 ремонта. Перезарядка между ними — 12 секунд.", "You have 3 repairs for the whole escort. Cooldown: 12 seconds.", "Бүкіл сапарға 3 жөндеу беріледі. Қайта қолдану уақыты — 12 секунд."), Color("#a8e6ff"))
+	_add_info_line(_chapter2_text("Режим доступен одному игроку и в сетевой комнате.", "Playable solo or in an online room.", "Жеке және желілік бөлмеде ойнауға болады."), Color("#d9e9e5"))
+	_add_menu_button(_chapter2_text("НАЧАТЬ СОПРОВОЖДЕНИЕ", "START ESCORT", "СҮЙЕМЕЛДЕУДІ БАСТАУ"), _start_convoy_game)
+	_add_menu_button(_t("back"), _show_game_modes)
 
+func _show_new_mode_briefing(mode_id: String) -> void:
+	_clear_menu()
+	var title_text := _chapter2_text("PvP-СРАЖЕНИЯ", "PvP BATTLES", "PvP ШАЙҚАСЫ") if mode_id == "pvp" else (_chapter2_text("ОХОТА НА ЧУДОВИЩ", "MONSTER HUNT", "ҚҰБЫЖЫҚ АҢШЫЛЫҒЫ") if mode_id == "hunt" else _chapter2_text("ПОСЛЕДНИЙ КАПИТАН", "LAST CAPTAIN", "СОҢҒЫ КАПИТАН"))
+	_make_title(title_text)
+	var image_path := "res://textures/modes/mode_pvp.png" if mode_id == "pvp" else ("res://textures/modes/mode_hunt.png" if mode_id == "hunt" else "res://textures/modes/mode_last_captain.png")
+	var mode_image := TextureRect.new()
+	mode_image.texture = load(image_path) as Texture2D
+	mode_image.custom_minimum_size = Vector2(420.0, 205.0) if not _is_mobile_platform() else Vector2(300.0, 150.0)
+	mode_image.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mode_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	mode_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	menu_content.add_child(mode_image)
+	if mode_id == "pvp":
+		_add_info_line(_chapter2_text("СРАЖЕНИЕ 2–4 КАПИТАНОВ • 3 ЖИЗНИ • ДО 7 ПОТОПЛЕНИЙ ИЛИ 4 МИНУТЫ", "2–4 CAPTAINS • 3 LIVES • FIRST TO 7 KNOCKOUTS OR 4 MINUTES", "2–4 КАПИТАН • 3 ӨМІР • 7 ЖЕҢІС НЕМЕСЕ 4 МИНУТ"), Color("#ffe49e"))
+		_add_info_line(_chapter2_text("Каждый игрок управляет своим кораблём и вручную наводит орудия. Попадания, здоровье, жизни и счёт проверяет хост комнаты.", "Each player steers their own ship and aims manually. The room host validates hits, health, lives and score.", "Әр ойыншы өз кемесін басқарып, зеңбіректі қолмен көздейді. Соққыны, денсаулықты, өмірді және есепті бөлме иесі тексереді."), Color("#e8f4ff"))
+		_add_info_line(_chapter2_text("После потери корабля игрок возрождается, пока не закончатся три жизни. Победит капитан с лучшим результатом.", "After a ship is sunk, the captain respawns while lives remain. The highest score wins.", "Кеме батырылғаннан кейін өмір қалғанша капитан қайта пайда болады. Ең жоғары ұпай жинаған капитан жеңеді."), Color("#d9e9e5"))
+		_add_info_line(_chapter2_text("Для начала требуется сетевая комната и хотя бы один соперник.", "Requires an online room and at least one opponent.", "Желі бөлмесі және кемінде бір қарсылас қажет."), Color("#a8e6ff"))
+	elif mode_id == "hunt":
+		_add_info_line(_chapter2_text("СОВМЕСТНАЯ ОХОТА 1–4 ИГРОКА • КРАКЕН С ТРЕМЯ ФАЗАМИ", "CO-OP HUNT • 1–4 PLAYERS • KRAKEN WITH THREE PHASES", "БІРЛЕСКЕН АҢШЫЛЫҚ • 1–4 ОЙЫНШЫ • ҮШ КЕЗЕҢДІ КРАКЕН"), Color("#ffe49e"))
+		_add_info_line(_chapter2_text("Уничтожай щупальца, уклоняйся от размеченных атак и бей по телу чудовища. Босс становится выносливее с каждым дополнительным участником.", "Destroy tentacles, evade marked attacks and strike the monster's body. Boss health scales with each additional player.", "Қармауыштарды жойып, белгіленген шабуылдардан жалтар және құбыжықтың денесіне соққы бер. Әр қосымша ойыншымен босс күшейеді."), Color("#e8f4ff"))
+		_add_info_line(_chapter2_text("На сетевой охоте здоровье босса и его фазы синхронизируются хостом. Победа засчитывается всей команде.", "In online hunts, the host synchronizes boss health and phases. Victory is shared by the whole team.", "Желілік аңшылықта босс денсаулығы мен кезеңдерін бөлме иесі синхрондайды. Жеңіс бүкіл командаға беріледі."), Color("#d9e9e5"))
+		_add_info_line(_chapter2_text("Можно начать одиночную охоту или пригласить друзей в сетевую комнату.", "Play solo or invite friends to an online room.", "Жеке ойна немесе достарыңды желілік бөлмеге шақыр."), Color("#a8e6ff"))
+	else:
+		_add_info_line(_chapter2_text("СЕТЕВАЯ БИТВА 2–4 КАПИТАНОВ • ОДНА ЖИЗНЬ • ПОСЛЕДНИЙ ВЫЖИВШИЙ", "ONLINE BATTLE • 2–4 CAPTAINS • ONE LIFE • LAST SURVIVOR WINS", "ЖЕЛІЛІК ШАЙҚАС • 2–4 КАПИТАН • БІР ӨМІР • СОҢҒЫ ТІРІ ҚАЛҒАН ЖЕҢЕДІ"), Color("#ffe49e"))
+		_add_info_line(_chapter2_text("После старта безопасная зона постепенно сжимается. За её пределами корабль получает периодический урон.", "After the match begins, the safe zone steadily shrinks. Ships outside it take periodic damage.", "Матч басталғаннан кейін қауіпсіз аймақ біртіндеп кішірейеді. Аймақтан тыс кемелер мерзімді зақым алады."), Color("#e8f4ff"))
+		_add_info_line(_chapter2_text("Возрождений нет. Побеждает последний капитан, оставшийся в зоне шторма.", "There are no respawns. The last captain inside the storm zone wins.", "Қайта пайда болу жоқ. Дауыл аймағында соңына дейін қалған капитан жеңеді."), Color("#d9e9e5"))
+		_add_info_line(_chapter2_text("Требуется сетевая комната и хотя бы один соперник.", "Requires an online room and at least one opponent.", "Желі бөлмесі және кемінде бір қарсылас қажет."), Color("#a8e6ff"))
+	if mode_id == "hunt":
+		_add_menu_button(_chapter2_text("НАЧАТЬ ОДИНОЧНУЮ ОХОТУ", "START SOLO HUNT", "ЖЕКЕ АҢШЫЛЫҚТЫ БАСТАУ"), _start_hunt_game)
+	_add_menu_button(_chapter2_text("ИГРАТЬ ПО СЕТИ", "PLAY ONLINE", "ЖЕЛІДЕ ОЙНАУ"), func(): _open_new_mode_network_lobby(mode_id))
+	_add_menu_button(_t("back"), _show_game_modes)
+
+func _open_new_mode_network_lobby(mode_id: String) -> void:
+	network_selected_mode = mode_id
+	_show_network_menu()
 
 func _start_voyage_game() -> void:
 	game_mode_id = "voyage"
 	story_mode_active = false
 	_start_game()
 
-
 func _start_convoy_game() -> void:
 	game_mode_id = "convoy"
+	story_mode_active = false
+	_start_game()
+
+func _start_hunt_game() -> void:
+	game_mode_id = "hunt"
 	story_mode_active = false
 	_start_game()
 
@@ -2277,7 +2339,7 @@ func _story_mission_description(mission_id: int) -> String:
 		"Наступает момент выбрать, что делать с наследием дяди и будущим морей.",
 		"Начинается последний бой кампании. Защити союзников и доберись до главного противника.",
 		"Шторм закрывает обратный путь. Проведи корабль сквозь последние опасные воды.",
-        "Ты достигаешь цели, ради которой дядя отправился в море. Финал зависит от твоих решений."
+		"Ты достигаешь цели, ради которой дядя отправился в море. Финал зависит от твоих решений."
 	]
 	return descriptions[clampi(mission_id, 0, descriptions.size() - 1)]
 
@@ -2356,7 +2418,7 @@ func _story_mission_outro(mission_id: int) -> String:
 		"Тайник в скрытой бухте вскрыт: внутри лежали не только монеты, но и ключ от футляра с бумагами дяди. Однако кто-то уже заметил дым от боя — ночь обещает быть тревожной.",
 		"Сигнальные огни на берегу гаснут один за другим, а призрачные корабли растворяются в холодной мгле. Ты выстоял в ночной засаде и теперь знаешь путь к старому маяку.",
 		"Страницы дневника у тебя в руках, а тяжёлый линкор повержен на отмели. Из записей следует, что главный ответ скрыт за внешней грядой рифов — на пути к Архипелагу торговцев.",
-        "Флагман повержен, и проход за линией рифов наконец свободен! Стартовая бухта остаётся за кормой: первая глава пути пройдена, и впереди открываются моря Архипелага торговцев."
+		"Флагман повержен, и проход за линией рифов наконец свободен! Стартовая бухта остаётся за кормой: первая глава пути пройдена, и впереди открываются моря Архипелага торговцев."
 	]
 	if mission_id >= 0 and mission_id < outros.size():
 		return outros[mission_id]
@@ -2488,7 +2550,7 @@ func _story_bonus_objective_text(mission_id: int) -> String:
 		"Потопить не менее пяти кораблей-разведчиков.",
 		"Потопить не менее пяти кораблей-призраков.",
 		"Потопить не менее пяти линкоров.",
-        "Потопить флагман и завершить бой с 20 HP или больше."
+		"Потопить флагман и завершить бой с 20 HP или больше."
 	]
 	if mission_id < 0 or mission_id >= objectives.size():
 		return "Дополнительной задачи нет."
@@ -2799,9 +2861,9 @@ func _resolve_dialogue_portrait(speaker_name: String, entry: Dictionary) -> Stri
 	if "железн" in low or "iron king" in low or "темір" in low:
 		if "2" in low:
 			return "res://textures/ships/boss_iron_king_v2.png"
-		return "res://textures/ships/boss_iron_king.png"
+		return "res://textures/ships/boss_iron_dreadnought.png"
 	if "кракен" in low or "kraken" in low:
-		return "res://textures/ships/boss_kraken.png"
+		return "res://textures/achievements/ach_kraken_slayer.png"
 	var body := str(entry.get("text", ""))
 	if "!" in body:
 		return "res://textures/portraits/edward_determined.png"
@@ -3371,7 +3433,7 @@ func _send_friend_packet(packet: Dictionary) -> bool:
 func _local_profile_payload() -> Dictionary:
 	return {
 		"nickname": _display_player_name(),
-		"avatar_id": clampi(selected_avatar_id, 1, 20),
+		"avatar_id": clampi(selected_avatar_id, 1, 32),
 		"frame_id": selected_frame_id,
 		"level": maxi(1, captain_level)
 	}
@@ -3410,7 +3472,7 @@ func _process_friend_packets() -> void:
 		var old_prof: Dictionary = friend_profiles.get(from_id, {})
 		friend_profiles[from_id] = {
 			"nickname": from_name,
-			"avatar_id": clampi(int(packet.get("avatar_id", old_prof.get("avatar_id", 1))), 1, 20),
+			"avatar_id": clampi(int(packet.get("avatar_id", old_prof.get("avatar_id", 1))), 1, 32),
 			"frame_id": str(packet.get("frame_id", old_prof.get("frame_id", ""))),
 			"level": maxi(1, int(packet.get("level", old_prof.get("level", 1))))
 		}
@@ -3533,7 +3595,7 @@ func _build_player_card_row(p_name: String, p_id: String, p_avatar: int, p_frame
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	card.add_child(row)
-	var avatar_box := UI036.build_avatar_with_frame(clampi(p_avatar, 1, 20), p_frame, 44.0)
+	var avatar_box := UI036.build_avatar_with_frame(clampi(p_avatar, 1, 32), p_frame, 44.0)
 	row.add_child(avatar_box)
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -3610,9 +3672,9 @@ func _show_friends_menu(tab: String = "") -> void:
 			list_box.add_child(empty_req)
 		for request in friend_incoming_requests:
 			var request_id := str(request.get("id", ""))
-			var prof: Dictionary = friend_profiles.get(request_id, {})
-			var request_name := str(request.get("nickname", prof.get("nickname", request_id)))
-			list_box.add_child(_build_player_card_row(request_name, request_id, int(prof.get("avatar_id", 1)), str(prof.get("frame_id", "")), int(prof.get("level", 1)), _t("friend_incoming"), Color("#ffe0a0")))
+			var req_prof: Dictionary = friend_profiles.get(request_id, {})
+			var request_name := str(request.get("nickname", req_prof.get("nickname", request_id)))
+			list_box.add_child(_build_player_card_row(request_name, request_id, int(req_prof.get("avatar_id", 1)), str(req_prof.get("frame_id", "")), int(req_prof.get("level", 1)), _t("friend_incoming"), Color("#ffe0a0")))
 			var actions := HBoxContainer.new()
 			actions.add_child(_create_styled_button(_t("friend_accept"), Callable(self, "_respond_friend_request").bind(request_id, true), true, 40.0))
 			actions.add_child(_create_styled_button(_t("friend_decline"), Callable(self, "_respond_friend_request").bind(request_id, false), false, 40.0))
@@ -3626,11 +3688,11 @@ func _show_friends_menu(tab: String = "") -> void:
 			list_box.add_child(empty_inv)
 		for invite in friend_room_invites:
 			var from_id := str(invite.get("from_id", ""))
-			var prof: Dictionary = friend_profiles.get(from_id, {})
+			var inv_prof: Dictionary = friend_profiles.get(from_id, {})
 			var from_name := str(invite.get("from_nickname", from_id if from_id != "" else "Captain"))
 			var room_code := str(invite.get("room_code", ""))
 			var host_ip := str(invite.get("host_ip", ""))
-			list_box.add_child(_build_player_card_row(from_name, from_id, int(prof.get("avatar_id", 1)), str(prof.get("frame_id", "")), int(prof.get("level", 1)), _t("friend_room_invite_local") % [from_name, room_code], Color("#fff0c7")))
+			list_box.add_child(_build_player_card_row(from_name, from_id, int(inv_prof.get("avatar_id", 1)), str(inv_prof.get("frame_id", "")), int(inv_prof.get("level", 1)), _t("friend_room_invite_local") % [from_name, room_code], Color("#fff0c7")))
 			var invite_key := str(invite.get("key", ""))
 			list_box.add_child(_create_styled_button(_t("friend_room_accept_local"), Callable(self, "_accept_local_room_invite").bind(invite_key, host_ip), true, 38.0))
 			list_box.add_child(_create_styled_button(_t("friend_room_decline_local"), Callable(self, "_decline_local_room_invite").bind(invite_key), false, 38.0))
@@ -3763,9 +3825,19 @@ func _show_network_menu() -> void:
 		network_mode_option.set_item_metadata(0, "voyage")
 		network_mode_option.add_item(_t("mode_convoy"))
 		network_mode_option.set_item_metadata(1, "convoy")
+		network_mode_option.add_item(_chapter2_text("⚔ PvP-СРАЖЕНИЯ", "⚔ PvP BATTLES", "⚔ PvP ШАЙҚАСЫ"))
+		network_mode_option.set_item_metadata(2, "pvp")
+		network_mode_option.add_item(_chapter2_text("🐙 ОХОТА НА ЧУДОВИЩ", "🐙 MONSTER HUNT", "🐙 ҚҰБЫЖЫҚ АҢШЫЛЫҒЫ"))
+		network_mode_option.set_item_metadata(3, "hunt")
+		network_mode_option.add_item(_chapter2_text("👑 ПОСЛЕДНИЙ КАПИТАН", "👑 LAST CAPTAIN", "👑 СОҢҒЫ КАПИТАН"))
+		network_mode_option.set_item_metadata(4, "last_captain")
 		if network_selected_mode == "story":
 			network_selected_mode = "voyage"
-		var mode_idx := 1 if network_selected_mode == "convoy" else 0
+		var mode_idx := 0
+		for option_index in range(network_mode_option.item_count):
+			if str(network_mode_option.get_item_metadata(option_index)) == network_selected_mode:
+				mode_idx = option_index
+				break
 		network_mode_option.select(mode_idx)
 		network_mode_option.item_selected.connect(func(idx: int):
 			network_selected_mode = str(network_mode_option.get_item_metadata(idx))
@@ -3832,7 +3904,7 @@ func _start_network_game_from_lobby() -> void:
 		var selected_index := network_mode_option.selected
 		network_selected_mode = str(network_mode_option.get_item_metadata(selected_index))
 	story_mode_active = false
-	if network_selected_mode not in ["voyage", "convoy"]:
+	if network_selected_mode not in ["voyage", "convoy", "pvp", "hunt", "last_captain"]:
 		network_selected_mode = "voyage"
 	game_mode_id = network_selected_mode
 	if multiplayer.get_peers().is_empty():
@@ -3926,7 +3998,7 @@ func _send_discovery_probes(discovery: PacketPeerUDP, code: String) -> void:
 	var find_packet := ("FIND:" + code).to_utf8_buffer()
 	var targets: Array[String] = ["255.255.255.255", "192.168.43.1", "192.168.137.1", "172.20.10.1"]
 	for lan_ip in _get_lan_ipv4_addresses():
-		var parts := lan_ip.split(".")
+		var parts: PackedStringArray = str(lan_ip).split(".")
 		if parts.size() == 4:
 			var gw := "%s.%s.%s.1" % [parts[0], parts[1], parts[2]]
 			var bcast := "%s.%s.%s.255" % [parts[0], parts[1], parts[2]]
@@ -4089,12 +4161,12 @@ func _rpc_sync_lobby_profile(p_peer_id: int, p_name: String, p_friend_id: String
 	network_lobby_profiles[effective_id] = {
 		"nickname": p_name,
 		"friend_id": p_friend_id,
-		"avatar_id": clampi(p_avatar, 1, 20),
+		"avatar_id": clampi(p_avatar, 1, 32),
 		"frame_id": p_frame,
 		"level": maxi(1, p_level)
 	}
 	if p_friend_id != "":
-		friend_profiles[p_friend_id] = {"nickname": p_name, "avatar_id": clampi(p_avatar, 1, 20), "frame_id": p_frame, "level": maxi(1, p_level)}
+		friend_profiles[p_friend_id] = {"nickname": p_name, "avatar_id": clampi(p_avatar, 1, 32), "frame_id": p_frame, "level": maxi(1, p_level)}
 	if network_is_server and sender_id > 0:
 		for other_peer in multiplayer.get_peers():
 			var op := int(other_peer)
@@ -4196,10 +4268,10 @@ func _remove_remote_ship(peer_id: int = -1) -> void:
 		remote_players.erase(peer_id)
 	else:
 		for id in remote_players.keys():
-			var state: Dictionary = remote_players[id]
-			var node = state.get("node")
-			if is_instance_valid(node):
-				node.queue_free()
+			var rstate: Dictionary = remote_players[id]
+			var rnode: Node2D = rstate.get("node") as Node2D
+			if is_instance_valid(rnode):
+				rnode.queue_free()
 		remote_players.clear()
 	_refresh_primary_remote_player()
 
@@ -4208,7 +4280,7 @@ func _rpc_start_network_game(mode_id: String, _synced_story_mission_id: int = -1
 	if network_mode_enabled and not network_is_server and not game_active:
 		_clear_story_completion_overlay()
 		story_mission_complete = false
-		network_selected_mode = mode_id if mode_id in ["voyage", "convoy"] else "voyage"
+		network_selected_mode = mode_id if mode_id in ["voyage", "convoy", "pvp", "hunt", "last_captain"] else "voyage"
 		story_mode_active = false
 		game_mode_id = network_selected_mode
 		_start_game()
@@ -4357,7 +4429,7 @@ func _get_nearest_remote_ship(from_position: Vector2) -> Node2D:
 	var nearest: Node2D = null
 	var best_distance := INF
 	for ship in _get_all_remote_ships():
-		var distance := from_position.distance_squared_to(ship.global_position)
+		var distance: float = from_position.distance_squared_to(ship.global_position)
 		if distance < best_distance:
 			best_distance = distance
 			nearest = ship
@@ -4433,6 +4505,8 @@ func _broadcast_enemy_states() -> void:
 	var states: Array = []
 	for enemy in get_tree().get_nodes_in_group("enemy_ships"):
 		if not is_instance_valid(enemy):
+			continue
+		if game_mode_id == "hunt" and enemy == kraken_boss:
 			continue
 		if not ("network_id" in enemy) or not ("enemy_type" in enemy):
 			continue
@@ -5581,12 +5655,12 @@ func _process_new_sea_events(delta: float) -> void:
 			for enemy in get_tree().get_nodes_in_group("enemy_ships"):
 				if not is_instance_valid(enemy):
 					continue
-				var e_to = wp_pos - enemy.global_position
-				var e_dist = e_to.length()
+				var e_to: Vector2 = wp_pos - enemy.global_position
+				var e_dist: float = e_to.length()
 				if e_dist > 6.0 and e_dist < wp_rad:
-					var e_str := clampf(1.0 - e_dist / wp_rad, 0.05, 0.9)
-					var e_pull = e_to / e_dist
-					var e_swirl := Vector2(-e_pull.y, e_pull.x)
+					var e_str: float = clampf(1.0 - e_dist / wp_rad, 0.05, 0.9)
+					var e_pull: Vector2 = e_to / e_dist
+					var e_swirl: Vector2 = Vector2(-e_pull.y, e_pull.x)
 					enemy.global_position += (e_pull * 65.0 + e_swirl * 95.0) * e_str * delta
 	if not network_mode_enabled or network_is_server:
 		if is_instance_valid(golden_barrel_node) and not bool(golden_barrel_node.get("collected")):
@@ -5876,7 +5950,7 @@ func _rpc_merchant_trade_completed(charge_guest: bool) -> void:
 func _show_achievements() -> void:
 	_clear_menu()
 	_make_title(_t("achievements"))
-	var entries := ["first", "five", "ten", "sink_100", "sink_250", "sink_500", "sink_1000", "wave_1", "wave_5", "wave_10", "wave_25", "wave_50", "wave_100", "wave_250", "wave_500", "convoy_1", "convoy_3", "convoy_5", "convoy_10", "convoy_25", "max_ship_upgrades", "all_crew_collected", "story_first_mission", "story_chapter1_level10", "story_chapter1_complete", "first_powerup", "all_powerups", "secret_cove", "anti_first", "anti_all", "new_fleet", "sea_events", "kraken_slayer"]
+	var entries := ["first", "five", "ten", "sink_100", "sink_250", "sink_500", "sink_1000", "wave_1", "wave_5", "wave_10", "wave_25", "wave_50", "wave_100", "wave_250", "wave_500", "convoy_1", "convoy_3", "convoy_5", "convoy_10", "convoy_25", "max_ship_upgrades", "all_crew_collected", "story_first_mission", "story_chapter1_level10", "story_chapter1_complete", "first_powerup", "all_powerups", "secret_cove", "anti_first", "anti_all", "new_fleet", "sea_events", "kraken_slayer", "pvp_first_battle", "pvp_first_win", "pvp_10_wins", "pvp_25_kills", "hunt_first_boss", "hunt_3_bosses", "hunt_10_bosses", "hunt_abyssal_legend", "last_first_win", "last_3_wins", "last_10_wins", "last_25_wins"]
 	var unlocked_count := 0
 	for k in entries:
 		if unlocked.has(k):
@@ -6130,6 +6204,15 @@ func _start_game() -> void:
 		_clear_story_completion_overlay()
 		story_mission_complete = false
 		story_mode_active = false
+	if not story_mode_active:
+		# Do not carry story-only inventions or visual upgrade overlays into regular modes.
+		nicholas_auto_repair_timer = 0.0
+		nicholas_broadside_cd = 0.0
+		nicholas_barrier_active = 0.0
+		nicholas_barrier_cd = 0.0
+		nicholas_steam_active = 0.0
+		nicholas_steam_cd = 0.0
+		nicholas_steam_trail_timer = 0.0
 	get_tree().paused = false
 	story_spawn_queue.clear()
 	if is_instance_valid(chest_reward_popup):
@@ -6270,14 +6353,14 @@ func _start_game() -> void:
 	if not story_mode_active:
 		max_hp *= float(ship_stats.get("hp", 1.0))
 		player.speed *= float(ship_stats.get("speed", 1.0))
-	if nicholas_recruited:
+	if _chapter2_system_active():
 		max_hp *= 1.0 + float(_chapter2_upgrade_level("hull")) * 0.26
 	player.set("ship_variant", applied_ship_id)
 	player.ability_activated.connect(_on_player_ability_activated)
 	player.set("max_hp", max_hp)
 	player.set("hp", max_hp)
-	player.set("chapter2_upgrade_levels", chapter2_upgrade_levels.duplicate(true) if nicholas_recruited else {})
-	player.set("maneuverability_multiplier", 1.0 + float(_chapter2_upgrade_level("maneuverability")) * 0.05 if nicholas_recruited else 1.0)
+	player.set("chapter2_upgrade_levels", chapter2_upgrade_levels.duplicate(true) if _chapter2_system_active() else {})
+	player.set("maneuverability_multiplier", 1.0 + float(_chapter2_upgrade_level("maneuverability")) * 0.05 if _chapter2_system_active() else 1.0)
 	var ship_armor := float(ship_stats.get("armor", 0.0)) if not story_mode_active else 0.0
 	player.set("armor_reduction", clampf(minf(0.50, float(_effective_upgrade_level("armor")) * 0.05) + ship_armor, 0.0, 0.85))
 	var camera := Camera2D.new()
@@ -6317,10 +6400,10 @@ func _start_game() -> void:
 	nicholas_steam_cd = 0.0
 	nicholas_steam_trail_timer = 0.0
 	if is_instance_valid(player):
-		player.set("auto_repair_level", nicholas_auto_repair_level if nicholas_recruited else 0)
-		player.set("broadside_guns_installed", nicholas_broadside_unlocked)
-		player.set("emergency_barrier_installed", nicholas_barrier_unlocked)
-		player.set("steam_booster_installed", nicholas_steam_unlocked)
+		player.set("auto_repair_level", nicholas_auto_repair_level if _chapter2_system_active() else 0)
+		player.set("broadside_guns_installed", nicholas_broadside_unlocked if _chapter2_system_active() else false)
+		player.set("emergency_barrier_installed", nicholas_barrier_unlocked if _chapter2_system_active() else false)
+		player.set("steam_booster_installed", nicholas_steam_unlocked if _chapter2_system_active() else false)
 		player.set("barrier_active_timer", 0.0)
 		player.set("barrier_hp", 0.0)
 		player.set("steam_active_timer", 0.0)
@@ -6337,59 +6420,67 @@ func _start_game() -> void:
 	camera_shake = 0.0
 	camera.make_current()
 	_build_hud()
+	if is_instance_valid(new_modes_controller):
+		new_modes_controller.call("begin", game_mode_id)
 	if is_instance_valid(story_objective_label):
-		story_objective_label.visible = story_mode_active or game_mode_id == "convoy"
+		story_objective_label.visible = story_mode_active or game_mode_id in ["convoy", "pvp", "hunt", "last_captain"]
 	if is_instance_valid(battle_ui):
 		screen_fx_node = ScreenFxScript.new()
 		battle_ui.add_child(screen_fx_node)
 		battle_ui.move_child(screen_fx_node, 0)
 	story_spawn_queue.clear()
-	if not network_mode_enabled or network_is_server:
-		if not story_mode_active:
-			_spawn_treasure()
-			_spawn_treasure()
-			_spawn_treasure()
-		if story_mode_active and story_mission_id < 10:
-			if story_mission_id == 9:
-				_spawn_kraken_boss()
-			else:
+	if game_mode_id == "hunt":
+		if not network_mode_enabled or network_is_server:
+			_spawn_kraken_boss()
+			if is_instance_valid(new_modes_controller):
+				new_modes_controller.call("register_hunt_boss", kraken_boss)
+	elif game_mode_id not in ["pvp", "last_captain"]:
+		if not network_mode_enabled or network_is_server:
+			if not story_mode_active:
+				_spawn_treasure()
+				_spawn_treasure()
+				_spawn_treasure()
+			if story_mode_active and story_mission_id < 10:
+				if story_mission_id == 9:
+					_spawn_kraken_boss()
+				else:
+					story_spawn_queue = _story_mission_fleet(story_mission_id)
+					var initial_count := mini(4, story_spawn_queue.size())
+					for i in range(initial_count):
+						var next_kind: int = story_spawn_queue.pop_front()
+						_spawn_enemy_of_kind(next_kind)
+			elif story_mode_active and story_mission_id == 10:
+				_resume_chapter2_mission_stage()
+			elif story_mode_active and story_mission_id >= 11 and story_mission_id <= 18:
+				if chapter2_general_mission_stage == 0:
+					story_spawn_queue = _story_mission_fleet(story_mission_id)
+					var chapter2_initial_count := mini(4, story_spawn_queue.size())
+					for chapter2_index in range(chapter2_initial_count):
+						var chapter2_kind: int = story_spawn_queue.pop_front()
+						_spawn_enemy_of_kind(chapter2_kind)
+				else:
+					story_spawn_queue.clear()
+			elif story_mode_active and story_mission_id == 19:
+				if iron_king_defeated:
+					if not chapter2_regen_collected:
+						_spawn_powerup_at(player.global_position + Vector2(95.0, 20.0), "regeneration", true)
+				else:
+					_spawn_iron_king_boss()
+			elif story_mode_active and story_mission_id >= 20 and story_mission_id <= 26:
 				story_spawn_queue = _story_mission_fleet(story_mission_id)
-				var initial_count := mini(4, story_spawn_queue.size())
-				for i in range(initial_count):
-					var next_kind: int = story_spawn_queue.pop_front()
-					_spawn_enemy_of_kind(next_kind)
-		elif story_mode_active and story_mission_id == 10:
-			_resume_chapter2_mission_stage()
-		elif story_mode_active and story_mission_id >= 11 and story_mission_id <= 18:
-			if chapter2_general_mission_stage == 0:
-				story_spawn_queue = _story_mission_fleet(story_mission_id)
-				var chapter2_initial_count := mini(4, story_spawn_queue.size())
-				for chapter2_index in range(chapter2_initial_count):
-					var chapter2_kind: int = story_spawn_queue.pop_front()
-					_spawn_enemy_of_kind(chapter2_kind)
-			else:
-				story_spawn_queue.clear()
-		elif story_mode_active and story_mission_id == 19:
-			if iron_king_defeated:
-				if not chapter2_regen_collected:
-					_spawn_powerup_at(player.global_position + Vector2(95.0, 20.0), "regeneration", true)
-			else:
-				_spawn_iron_king_boss()
-		elif story_mode_active and story_mission_id >= 20 and story_mission_id <= 26:
-			story_spawn_queue = _story_mission_fleet(story_mission_id)
-			var ch3_init := mini(8, story_spawn_queue.size())
-			for _ci in range(ch3_init):
-				var ch3_kind: int = story_spawn_queue.pop_front()
-				_spawn_enemy_of_kind(ch3_kind)
-			if story_mission_id == 21 or story_mission_id == 26:
-				_spawn_chapter3_convoy(3 if story_mission_id == 21 else 5)
-			elif story_mission_id == 22:
-				_spawn_chapter3_martin_island_actor()
-		elif story_mode_active and story_mission_id == 27:
-			_spawn_overlord_boss()
-		elif not story_mode_active:
-			_spawn_enemy()
-			_spawn_enemy()
+				var ch3_init := mini(8, story_spawn_queue.size())
+				for _ci in range(ch3_init):
+					var ch3_kind: int = story_spawn_queue.pop_front()
+					_spawn_enemy_of_kind(ch3_kind)
+				if story_mission_id == 21 or story_mission_id == 26:
+					_spawn_chapter3_convoy(3 if story_mission_id == 21 else 5)
+				elif story_mission_id == 22:
+					_spawn_chapter3_martin_island_actor()
+			elif story_mode_active and story_mission_id == 27:
+				_spawn_overlord_boss()
+			elif not story_mode_active:
+				_spawn_enemy()
+				_spawn_enemy()
 	_update_hud()
 	if story_mode_active and story_mission_id < 10:
 		_start_story_dialogue(story_mission_id)
@@ -6408,6 +6499,9 @@ func _return_to_menu() -> void:
 	if is_instance_valid(pause_overlay):
 		pause_overlay.queue_free()
 	pause_overlay = null
+	if is_instance_valid(new_mode_results_overlay):
+		new_mode_results_overlay.queue_free()
+	new_mode_results_overlay = null
 	get_tree().paused = false
 	_stop_network_session()
 	if game_active and not run_finished:
@@ -6654,7 +6748,7 @@ func _build_hud() -> void:
 	ability_status_label.z_index = 21
 	battle_ui.add_child(ability_status_label)
 	shell_selector = null
-	if nicholas_recruited:
+	if _chapter2_system_active():
 		shell_selector = OptionButton.new()
 		shell_selector.name = "NicholasShellSelector"
 		shell_selector.add_item(_chapter2_text("Ядра: обычные", "Shells: standard", "Оқ: кәдімгі"), 0)
@@ -6824,6 +6918,22 @@ func _mobile_fire_released() -> void:
 
 func _mobile_aim_at_nearest_enemy() -> void:
 	if not is_instance_valid(player):
+		return
+	if game_mode_id in ["pvp", "last_captain"]:
+		var best_remote: Node2D = null
+		var best_remote_distance := INF
+		for state in remote_players.values():
+			if not state is Dictionary or float(state.get("hp", 0.0)) <= 0.0:
+				continue
+			var remote_node: Node2D = state.get("node") as Node2D
+			if not is_instance_valid(remote_node) or bool(remote_node.get("movement_locked")):
+				continue
+			var remote_distance: float = player.global_position.distance_squared_to(remote_node.global_position)
+			if remote_distance < best_remote_distance:
+				best_remote_distance = remote_distance
+				best_remote = remote_node
+		if is_instance_valid(best_remote):
+			player.rotation = (best_remote.global_position - player.global_position).angle() + PI / 2.0
 		return
 	var nearest_enemy: Node2D = null
 	var nearest_distance := 720.0
@@ -7563,6 +7673,8 @@ func _on_kraken_defeated() -> void:
 	run_earned_coins += 250
 	_unlock("kraken_slayer", _t("kraken_achievement"))
 	_record_boss_defeat("kraken")
+	if game_mode_id == "hunt" and is_instance_valid(new_modes_controller):
+		new_modes_controller.call("complete_hunt")
 	_show_notification(_t("kraken_retreats"))
 	if story_mode_active and not network_mode_enabled:
 		chapter2_regen_collected = false
@@ -7635,7 +7747,7 @@ func _apply_convoy_repair_request(request_position: Vector2) -> void:
 		if current_hp >= maximum_hp - 0.5:
 			continue
 		has_damaged_ship = true
-		var distance := request_position.distance_to(convoy_ship.global_position)
+		var distance: float = request_position.distance_to(convoy_ship.global_position)
 		if distance < nearest_distance:
 			nearest_distance = distance
 			nearest_ship = convoy_ship
@@ -7886,13 +7998,13 @@ func _rpc_show_enemy_projectile_visual(start_position: Vector2, direction: Vecto
 	visual_shot.global_position = start_position
 
 func _fire_cannon() -> void:
-	if not is_instance_valid(player) or fire_cooldown > 0.0:
+	if not is_instance_valid(player) or fire_cooldown > 0.0 or bool(player.get("movement_locked")):
 		return
 	var active_ship_id := str(player.get("ship_variant"))
 	var ship_stats: Dictionary = SHIP_STATS.get(active_ship_id, SHIP_STATS["standard"])
 	var gunner_reload := maxf(0.75, 1.0 - float(_crew_bonus_level("gunner")) * 0.05)
-	var reload_factor := maxf(0.20, 1.0 - float(_effective_upgrade_level("reload")) * 0.08) * float(ship_stats.get("reload", 1.0)) * gunner_reload
-	if nicholas_recruited:
+	var reload_factor: float = maxf(0.20, 1.0 - float(_effective_upgrade_level("reload")) * 0.08) * float(ship_stats.get("reload", 1.0)) * gunner_reload
+	if _chapter2_system_active():
 		reload_factor *= 1.0 - float(_chapter2_upgrade_level("reload")) * 0.05
 	if active_powerups.has("rapid_reload"):
 		reload_factor *= 0.5
@@ -7903,8 +8015,8 @@ func _fire_cannon() -> void:
 	var side := forward.rotated(PI / 2.0)
 	var projectile_scale := 1.5 if permanent_boosts.has("big_shells") else 1.0
 	var muzzle_offsets: Array[Vector2] = [Vector2.ZERO]
-	var has_martin_double := martin_double_cannon_unlocked
-	var has_martin_ricochet := martin_ricochet_unlocked
+	var has_martin_double := story_mode_active and martin_double_cannon_unlocked
+	var has_martin_ricochet := story_mode_active and martin_ricochet_unlocked
 	if permanent_boosts.has("triple_cannon") and (permanent_boosts.has("double_cannon") or has_martin_double):
 		muzzle_offsets = [-side * 18.0, Vector2.ZERO, side * 18.0]
 	elif permanent_boosts.has("double_cannon") or has_martin_double:
@@ -7919,19 +8031,23 @@ func _fire_cannon() -> void:
 		shot.global_position = shot_position
 		shot.direction = forward
 		shot.size_multiplier = projectile_scale
-		shot.shell_type = selected_shell_type if nicholas_recruited else "standard"
+		shot.shell_type = selected_shell_type if _chapter2_system_active() else "standard"
 		var shell_colors := {"standard":Color("#42d7c9"), "electric":Color("#64dfff"), "explosive":Color("#ff9b48"), "smoke":Color("#bfc8c8")}
 		var ricochet_active: bool = permanent_boosts.has("ricochet_core") or has_martin_ricochet
 		shot.shell_color = Color("#4acfff") if ricochet_active else shell_colors.get(shot.shell_type, Color("#42d7c9"))
 		shot.ricochet_enabled = ricochet_active
 		shot.ricochets_remaining = 3 if permanent_boosts.has("ricochet_core") else (1 if has_martin_ricochet else 0)
 		var first_mate_dmg := 1.0 + float(_crew_bonus_level("first_mate")) * 0.06
-		var ability_dmg := 1.65 if (active_ship_id == "royal_frigate" and float(player.get("ability_active_timer")) > 0.0) else 1.0
+		var ability_dmg: float = 1.65 if (active_ship_id == "royal_frigate" and float(player.get("ability_active_timer")) > 0.0) else 1.0
 		shot.frost_slow_duration = 4.0 if (active_ship_id == "ice_blade" and float(player.get("ability_active_timer")) > 0.0) else 0.0
-		var chapter2_cannon_bonus := 1.0 + float(_chapter2_upgrade_level("cannons")) * 0.05 if nicholas_recruited else 1.0
+		var chapter2_cannon_bonus := 1.0 + float(_chapter2_upgrade_level("cannons")) * 0.05 if _chapter2_system_active() else 1.0
 		shot.damage_multiplier = (2.0 if active_powerups.has("powerful_core") else 1.0) * (1.0 + float(_effective_upgrade_level("cannons")) * 0.10) * chapter2_cannon_bonus * float(ship_stats.get("damage", 1.0)) * first_mate_dmg * ability_dmg * (0.55 if story_mode_active and story_mission_id < 10 else 1.0)
 		shot.z_index = 9
+		if game_mode_id in ["pvp", "last_captain"]:
+			shot.visual_only = true
 		game_layer.add_child(shot)
+		if game_mode_id in ["pvp", "last_captain"] and is_instance_valid(new_modes_controller):
+			new_modes_controller.call("request_player_shot", shot_position, forward, 25.0 * float(shot.damage_multiplier))
 		var muzzle := SeaEffectScript.new()
 		muzzle.effect_type = "muzzle"
 		muzzle.effect_scale = projectile_scale
@@ -7959,14 +8075,14 @@ func _stormcaller_chain_lightning(_forward: Vector2) -> void:
 	targets.sort_custom(func(a, b): return player.global_position.distance_squared_to(a.global_position) < player.global_position.distance_squared_to(b.global_position))
 	var chain_count := mini(2, targets.size())
 	for index in range(chain_count):
-		var target = targets[index]
+		var target: Node2D = targets[index] as Node2D
 		if not is_instance_valid(target):
 			continue
 		var bolt := Line2D.new()
 		bolt.width = 5.0
 		bolt.default_color = Color("#7deaff")
 		bolt.add_point(player.global_position)
-		var mid := player.global_position.lerp(target.global_position, 0.52) + Vector2(randf_range(-22.0, 22.0), randf_range(-22.0, 22.0))
+		var mid: Vector2 = player.global_position.lerp(target.global_position, 0.52) + Vector2(randf_range(-22.0, 22.0), randf_range(-22.0, 22.0))
 		bolt.add_point(mid)
 		bolt.add_point(target.global_position)
 		bolt.z_index = 12
@@ -8268,6 +8384,186 @@ func _check_convoy_achievements() -> void:
 	if convoy_games_played >= 25:
 		_unlock("convoy_25", _t("convoy_25"))
 
+func _on_new_mode_match_finished(mode_id: String, winner_peer_id: int, rows: Array) -> void:
+	if not game_active or is_instance_valid(new_mode_results_overlay):
+		return
+	var local_peer_id := multiplayer.get_unique_id() if network_mode_enabled else 1
+	var local_kills := 0
+	for row in rows:
+		if row is Dictionary and int(row.get("id", -1)) == local_peer_id:
+			local_kills = int(row.get("kills", 0))
+			break
+	var won := false
+	var reward := 0
+	var result_title := ""
+	if mode_id == "hunt":
+		new_mode_stats["hunt_runs"] = int(new_mode_stats.get("hunt_runs", 0)) + 1
+		won = winner_peer_id == 0
+		if won:
+			new_mode_stats["hunt_bosses"] = int(new_mode_stats.get("hunt_bosses", 0)) + 1
+			if network_mode_enabled and not network_is_server:
+				kraken_trophy_count += 1
+				_unlock("kraken_slayer", _t("kraken_achievement"))
+				_record_boss_defeat("kraken")
+			reward = 250
+			result_title = _chapter2_text("ЧУДОВИЩЕ ПОБЕЖДЕНО!", "MONSTER DEFEATED!", "ҚҰБЫЖЫҚ ЖЕҢІЛДІ!")
+		else:
+			reward = 35
+			result_title = _chapter2_text("ОХОТА НЕ УДАЛАСЬ", "THE HUNT FAILED", "АҢШЫЛЫҚ СӘТСІЗ АЯҚТАЛДЫ")
+	elif mode_id == "pvp":
+		new_mode_stats["pvp_matches"] = int(new_mode_stats.get("pvp_matches", 0)) + 1
+		new_mode_stats["pvp_kills"] = int(new_mode_stats.get("pvp_kills", 0)) + local_kills
+		won = winner_peer_id == local_peer_id
+		if won:
+			new_mode_stats["pvp_wins"] = int(new_mode_stats.get("pvp_wins", 0)) + 1
+			reward = 120
+			result_title = _chapter2_text("ПОБЕДА В PvP!", "PvP VICTORY!", "PvP ЖЕҢІСІ!")
+		else:
+			reward = 25
+			result_title = _chapter2_text("СРАЖЕНИЕ ОКОНЧЕНО", "BATTLE COMPLETE", "ҰРЫС АЯҚТАЛДЫ")
+	elif mode_id == "last_captain":
+		new_mode_stats["last_matches"] = int(new_mode_stats.get("last_matches", 0)) + 1
+		won = winner_peer_id == local_peer_id
+		if won:
+			new_mode_stats["last_wins"] = int(new_mode_stats.get("last_wins", 0)) + 1
+			reward = 180
+			result_title = _chapter2_text("ТЫ — ПОСЛЕДНИЙ КАПИТАН!", "YOU ARE THE LAST CAPTAIN!", "СЕН — СОҢҒЫ КАПИТАНСЫҢ!")
+		elif winner_peer_id < 0:
+			reward = 10
+			result_title = _chapter2_text("ШТОРМ НЕ ОСТАВИЛ ПОБЕДИТЕЛЕЙ", "THE STORM LEFT NO WINNER", "ДАУЫЛ ЖЕҢІМПАЗ ҚАЛДЫРМАДЫ")
+		else:
+			reward = 30
+			result_title = _chapter2_text("ШТОРМ ВЫБРАЛ ПОБЕДИТЕЛЯ", "THE STORM HAS A WINNER", "ДАУЫЛ ЖЕҢІМПАЗДЫ ТАҢДАДЫ")
+	else:
+		return
+	coins += reward
+	if network_mode_enabled:
+		net_matches_played += 1
+		if won:
+			net_wins += 1
+			total_wins += 1
+		else:
+			net_losses += 1
+			total_losses += 1
+		net_kills += local_kills
+	elif won:
+		total_wins += 1
+	else:
+		total_losses += 1
+	_check_new_mode_achievements()
+	run_finished = true
+	_save_progress()
+	_show_new_mode_results_overlay(mode_id, result_title, rows, local_kills, reward, won)
+
+func _check_new_mode_achievements() -> void:
+	var pvp_matches := int(new_mode_stats.get("pvp_matches", 0))
+	var pvp_wins := int(new_mode_stats.get("pvp_wins", 0))
+	var pvp_kills := int(new_mode_stats.get("pvp_kills", 0))
+	var hunt_bosses := int(new_mode_stats.get("hunt_bosses", 0))
+	var last_wins := int(new_mode_stats.get("last_wins", 0))
+	if pvp_matches >= 1:
+		_unlock("pvp_first_battle", _t("pvp_first_battle"))
+	if pvp_wins >= 1:
+		_unlock("pvp_first_win", _t("pvp_first_win"))
+	if pvp_wins >= 10:
+		_unlock("pvp_10_wins", _t("pvp_10_wins"))
+	if pvp_kills >= 25:
+		_unlock("pvp_25_kills", _t("pvp_25_kills"))
+	if hunt_bosses >= 1:
+		_unlock("hunt_first_boss", _t("hunt_first_boss"))
+	if hunt_bosses >= 3:
+		_unlock("hunt_3_bosses", _t("hunt_3_bosses"))
+	if hunt_bosses >= 10:
+		_unlock("hunt_10_bosses", _t("hunt_10_bosses"))
+	if hunt_bosses >= 25:
+		_unlock("hunt_abyssal_legend", _t("hunt_abyssal_legend"))
+	if last_wins >= 1:
+		_unlock("last_first_win", _t("last_first_win"))
+	if last_wins >= 3:
+		_unlock("last_3_wins", _t("last_3_wins"))
+	if last_wins >= 10:
+		_unlock("last_10_wins", _t("last_10_wins"))
+	if last_wins >= 25:
+		_unlock("last_25_wins", _t("last_25_wins"))
+
+func _show_new_mode_results_overlay(mode_id: String, title_text: String, rows: Array, local_kills: int, reward: int, won: bool) -> void:
+	if is_instance_valid(new_mode_results_overlay):
+		new_mode_results_overlay.queue_free()
+	var viewport_size := get_viewport_rect().size
+	var panel_width := minf(720.0, viewport_size.x - 28.0)
+	var panel_height := minf(430.0, viewport_size.y - 28.0)
+	var overlay := Control.new()
+	overlay.name = "NewModeResultsOverlay"
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.z_index = 120
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	ui_layer.add_child(overlay)
+	new_mode_results_overlay = overlay
+	var dim := ColorRect.new()
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.color = Color(0.01, 0.025, 0.05, 0.86)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	overlay.add_child(dim)
+	var panel := PanelContainer.new()
+	panel.position = Vector2((viewport_size.x - panel_width) * 0.5, (viewport_size.y - panel_height) * 0.5)
+	panel.size = Vector2(panel_width, panel_height)
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color("#0b1d33", 0.99)
+	panel_style.border_color = Color("#d9b45f", 0.98)
+	panel_style.border_width_left = 2
+	panel_style.border_width_top = 2
+	panel_style.border_width_right = 2
+	panel_style.border_width_bottom = 2
+	panel_style.corner_radius_top_left = 14
+	panel_style.corner_radius_top_right = 14
+	panel_style.corner_radius_bottom_left = 14
+	panel_style.corner_radius_bottom_right = 14
+	panel_style.content_margin_left = 16.0
+	panel_style.content_margin_right = 16.0
+	panel_style.content_margin_top = 14.0
+	panel_style.content_margin_bottom = 14.0
+	panel.add_theme_stylebox_override("panel", panel_style)
+	overlay.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 8)
+	panel.add_child(content)
+	var title := Label.new()
+	title.text = title_text
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.add_theme_font_size_override("font_size", 23)
+	title.add_theme_color_override("font_color", Color("#ffe49e") if won else Color("#d3e2ef"))
+	content.add_child(title)
+	var summary := Label.new()
+	var mode_name := _chapter2_text("PvP-сражения", "PvP battles", "PvP шайқасы") if mode_id == "pvp" else (_chapter2_text("Охота на чудовищ", "Monster hunt", "Құбыжық аңшылығы") if mode_id == "hunt" else _chapter2_text("Последний капитан", "Last Captain", "Соңғы капитан"))
+	summary.text = "%s  •  %s: %d  •  %s: %d" % [mode_name, _chapter2_text("Потоплено", "Ships sunk", "Батырылған кеме"), local_kills, _t("coins"), reward]
+	summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	summary.add_theme_font_size_override("font_size", 15)
+	summary.add_theme_color_override("font_color", Color("#bfe6ff"))
+	content.add_child(summary)
+	if mode_id in ["pvp", "last_captain"]:
+		var scroll := ScrollContainer.new()
+		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		content.add_child(scroll)
+		var list := VBoxContainer.new()
+		list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		list.add_theme_constant_override("separation", 4)
+		scroll.add_child(list)
+		for row in rows:
+			if not (row is Dictionary):
+				continue
+			var row_label := Label.new()
+			var state_text: String = _chapter2_text("ПОТОПЛЕН", "ELIMINATED", "БАТТЫ") if bool(row.get("eliminated", false)) else ("%d HP" % int(row.get("hp", 0)))
+			row_label.text = "%s  •  %s: %d  •  %s: %d  •  %s" % [str(row.get("name", "Captain")), _chapter2_text("Потопления", "KOs", "Батырылған кеме"), int(row.get("kills", 0)), _chapter2_text("Жизни", "Lives", "ӨМІР"), int(row.get("lives", 0)), state_text]
+			row_label.add_theme_font_size_override("font_size", 13)
+			row_label.add_theme_color_override("font_color", Color("#e8f4ff"))
+			list.add_child(row_label)
+	var back_btn := _create_styled_button(_chapter2_text("ВЕРНУТЬСЯ В МЕНЮ", "RETURN TO MENU", "МӘЗІРГЕ ҚАЙТУ"), _return_to_menu, true, 44.0)
+	content.add_child(back_btn)
+	get_tree().paused = true
+
 func _unlock(key: String, message: String) -> void:
 	if unlocked.has(key):
 		return
@@ -8339,10 +8635,21 @@ func _update_hud() -> void:
 			story_objective_label.text = "СЮЖЕТ: потопить %d / %d кораблей\nБОНУС: %s" % [run_kills, _story_mission_target(story_mission_id), _story_bonus_progress_text(story_mission_id)]
 	elif game_mode_id == "convoy" and is_instance_valid(story_objective_label):
 		story_objective_label.visible = true
-		var repair_status := _t("convoy_repair_status") % convoy_repairs_remaining
+		var convoy_repair_status: String = _t("convoy_repair_status") % convoy_repairs_remaining
 		if convoy_repair_cooldown > 0.0:
-			repair_status += " • " + str(int(ceil(convoy_repair_cooldown))) + " " + _t("seconds_short")
-		story_objective_label.text = _t("convoy_objective") % [convoy_completed, CONVOY_SHIP_COUNT, convoy_lost] + "   |   " + repair_status
+			convoy_repair_status += " • " + str(int(ceil(convoy_repair_cooldown))) + " " + _t("seconds_short")
+		story_objective_label.text = _t("convoy_objective") % [convoy_completed, CONVOY_SHIP_COUNT, convoy_lost] + "   |   " + convoy_repair_status
+	if game_mode_id in ["pvp", "last_captain"] and is_instance_valid(story_objective_label) and is_instance_valid(new_modes_controller):
+		story_objective_label.visible = true
+		story_objective_label.position = Vector2(220.0, 112.0) if not _is_mobile_platform() else Vector2(226.0, 105.0)
+		story_objective_label.size = Vector2(840.0, 125.0) if not _is_mobile_platform() else Vector2(468.0, 138.0)
+		story_objective_label.add_theme_font_size_override("font_size", 12)
+		story_objective_label.add_theme_color_override("font_outline_color", Color("#071522"))
+		story_objective_label.add_theme_constant_override("outline_size", 3)
+		story_objective_label.text = str(new_modes_controller.call("get_status_text"))
+	elif game_mode_id == "hunt" and is_instance_valid(story_objective_label):
+		story_objective_label.visible = true
+		story_objective_label.text = _chapter2_text("ОХОТА НА ЧУДОВИЩ • Уничтожай щупальца и атакуй тело Кракена!", "MONSTER HUNT • Destroy tentacles and strike the Kraken's body!", "ҚҰБЫЖЫҚ АҢШЫЛЫҒЫ • Қармауыштарын жойып, Кракеннің денесіне шабуыл жаса!")
 	if is_instance_valid(convoy_status_panel):
 		convoy_status_panel.visible = game_mode_id == "convoy"
 	if is_instance_valid(convoy_status_label):
@@ -8354,8 +8661,8 @@ func _update_hud() -> void:
 			for convoy_ship in convoy_ships:
 				if not is_instance_valid(convoy_ship):
 					continue
-				var ship_status := _t("convoy_status_lost") if float(convoy_ship.get("hp")) <= 0.0 else (_t("convoy_status_arrived") if bool(convoy_ship.get("finished")) else "%d/%d HP" % [int(convoy_ship.get("hp")), int(convoy_ship.get("max_hp"))])
-				var role_key := "convoy_courier" if int(convoy_ship.get("lane_index")) == 0 else ("convoy_barge" if int(convoy_ship.get("lane_index")) == 1 else "convoy_galleon")
+				var ship_status: String = _t("convoy_status_lost") if float(convoy_ship.get("hp")) <= 0.0 else (_t("convoy_status_arrived") if bool(convoy_ship.get("finished")) else "%d/%d HP" % [int(convoy_ship.get("hp")), int(convoy_ship.get("max_hp"))])
+				var role_key: String = "convoy_courier" if int(convoy_ship.get("lane_index")) == 0 else ("convoy_barge" if int(convoy_ship.get("lane_index")) == 1 else "convoy_galleon")
 				convoy_lines.append("%s — %s" % [_t(role_key), ship_status])
 			convoy_lines.append(_t("convoy_repair_instruction"))
 			convoy_status_label.text = "\n".join(convoy_lines)
@@ -8395,10 +8702,10 @@ func _update_hud() -> void:
 		else:
 			mobile_ability_button.visible = false
 	if is_instance_valid(shell_selector):
-		shell_selector.visible = nicholas_recruited
-		shell_selector.disabled = not nicholas_recruited
+		shell_selector.visible = _chapter2_system_active()
+		shell_selector.disabled = not _chapter2_system_active()
 	if is_instance_valid(kraken_health_panel):
-		var show_kraken := story_mode_active and story_mission_id == 9 and kraken_boss_spawned and not kraken_defeated and is_instance_valid(kraken_boss)
+		var show_kraken := ((story_mode_active and story_mission_id == 9) or game_mode_id == "hunt") and kraken_boss_spawned and not kraken_defeated and is_instance_valid(kraken_boss)
 		var show_iron_king := story_mode_active and story_mission_id == 19 and not iron_king_defeated and is_instance_valid(iron_king_boss)
 		var show_ik2 := story_mode_active and story_mission_id == 25 and chapter3_iron_king_v2_spawned and not chapter3_iron_king_v2_defeated and is_instance_valid(chapter3_iron_king_v2_boss)
 		var show_overlord := story_mode_active and story_mission_id == 27 and not chapter3_overlord_defeated and is_instance_valid(chapter3_overlord_boss)
@@ -8430,12 +8737,12 @@ func _update_hud() -> void:
 			var boss_max_hp := maxf(1.0, float(kraken_boss.get("max_hp")))
 			var bar_width := maxf(80.0, kraken_health_panel.size.x - 24.0)
 			kraken_health_fill.size = Vector2(bar_width * clampf(boss_hp / boss_max_hp, 0.0, 1.0), 11.0)
-			kraken_health_label.text = _t("kraken_health") % [int(kraken_boss.get("phase")), int(boss_hp), int(boss_max_hp)]
+			kraken_health_label.text = (_chapter2_text("ОХОТА • КРАКЕН • ФАЗА %d • %d / %d HP", "HUNT • KRAKEN • PHASE %d • %d / %d HP", "АҢШЫЛЫҚ • КРАКЕН • %d-ФАЗА • %d / %d HP") % [int(kraken_boss.get("phase")), int(boss_hp), int(boss_max_hp)]) if game_mode_id == "hunt" else (_t("kraken_health") % [int(kraken_boss.get("phase")), int(boss_hp), int(boss_max_hp)])
 		elif show_eboss:
 			var ehp := float(active_endless_boss.get("hp"))
 			var emax := maxf(1.0, float(active_endless_boss.get("max_hp")))
-			var bar_width := maxf(80.0, kraken_health_panel.size.x - 24.0)
-			kraken_health_fill.size = Vector2(bar_width * clampf(ehp / emax, 0.0, 1.0), 11.0)
+			var e_bar_width: float = maxf(80.0, kraken_health_panel.size.x - 24.0)
+			kraken_health_fill.size = Vector2(e_bar_width * clampf(ehp / emax, 0.0, 1.0), 11.0)
 			var btype := int(active_endless_boss.get("enemy_type"))
 			var bname := "БОСС ВОЛНЫ %d" % voyage if language == "ru" else ("ТОЛҚЫН БОССЫ %d" % voyage if language == "kk" else "WAVE %d BOSS" % voyage)
 			if btype == 26:
@@ -8565,6 +8872,10 @@ func _load_progress() -> void:
 				upgrade_levels[upgrade_key] = clampi(int(saved_upgrades.get(upgrade_key, 0)), 0, 5)
 		total_runs = int(config.get_value("statistics", "total_runs", 0))
 		convoy_games_played = maxi(0, int(config.get_value("statistics", "convoy_games_played", 0)))
+		var saved_mode_stats = config.get_value("statistics", "new_mode_stats", new_mode_stats)
+		if saved_mode_stats is Dictionary:
+			for stat_key in new_mode_stats.keys():
+				new_mode_stats[stat_key] = maxi(0, int(saved_mode_stats.get(stat_key, new_mode_stats[stat_key])))
 		total_kills = int(config.get_value("statistics", "total_kills", 0))
 		total_chests = int(config.get_value("statistics", "total_chests", 0))
 		total_playtime = float(config.get_value("statistics", "total_playtime", 0.0))
@@ -8577,7 +8888,7 @@ func _load_progress() -> void:
 		crew_levels.clear()
 		if saved_crew_lvls is Dictionary:
 			for cid in CREW_ORDER:
-				var clvl := clampi(int(saved_crew_lvls.get(cid, 0)), 0, CREW_MAX_LEVEL)
+				var clvl: int = clampi(int(saved_crew_lvls.get(cid, 0)), 0, CREW_MAX_LEVEL)
 				if clvl > 0:
 					crew_levels[cid] = clvl
 		var saved_crew_active = config.get_value("crew", "active", [])
@@ -8653,7 +8964,7 @@ func _load_progress() -> void:
 	if not SHIP_ORDER.has(selected_ship_id) or not owned_ships.has(selected_ship_id):
 		selected_ship_id = "standard"
 	if config != null:
-		selected_avatar_id = clampi(int(config.get_value("profile", "selected_avatar_id", 1)), 1, 20)
+		selected_avatar_id = clampi(int(config.get_value("profile", "selected_avatar_id", 1)), 1, 32)
 		selected_frame_id = str(config.get_value("profile", "selected_frame_id", ""))
 		var saved_frames = config.get_value("profile", "unlocked_frames", {})
 		if saved_frames is Dictionary:
@@ -8718,6 +9029,7 @@ func _save_progress() -> void:
 	config.set_value("promo_codes", "many_money_uses", promo_many_money_uses)
 	config.set_value("statistics", "total_runs", total_runs)
 	config.set_value("statistics", "convoy_games_played", convoy_games_played)
+	config.set_value("statistics", "new_mode_stats", new_mode_stats.duplicate(true))
 	config.set_value("statistics", "total_kills", total_kills)
 	config.set_value("statistics", "total_chests", total_chests)
 	config.set_value("statistics", "total_playtime", total_playtime)
@@ -8879,6 +9191,9 @@ func _retry_current_run() -> void:
 	_start_game()
 
 func _show_defeat_menu() -> void:
+	if game_mode_id == "hunt" and not network_mode_enabled and is_instance_valid(new_modes_controller):
+		new_modes_controller.call("complete_hunt", false)
+		return
 	if is_instance_valid(defeat_overlay):
 		return
 	_release_mobile_inputs()
@@ -9177,7 +9492,14 @@ func _chapter2_upgrade_name(key: String) -> String:
 		return str(names_kk.get(key, key))
 	return str(names_ru.get(key, key))
 
+func _chapter2_system_active() -> bool:
+	# Nicholas and his workshop upgrades belong exclusively to Story Mode.
+	# Never leak saved Chapter II/III bonuses into Endless, Convoy or other modes.
+	return story_mode_active and nicholas_recruited
+
 func _chapter2_upgrade_level(key: String) -> int:
+	if not _chapter2_system_active():
+		return 0
 	return clampi(int(chapter2_upgrade_levels.get(key, 0)), 0, 5)
 
 func _chapter2_upgrade_cost(key: String, level: int) -> int:
@@ -9185,7 +9507,7 @@ func _chapter2_upgrade_cost(key: String, level: int) -> int:
 	return base_cost * (level + 1)
 
 func _chapter2_bonus_text(key: String, level: int) -> String:
-	var amount := level * int(CH2_UPGRADE_PER_LEVEL.get(key, 5))
+	var amount: int = level * int(CH2_UPGRADE_PER_LEVEL.get(key, 5))
 	match key:
 		"hull":
 			return _chapter2_text("+%d%% к максимальному HP" % amount, "+%d%% maximum HP" % amount, "Максималды HP +%d%%" % amount)
@@ -9502,7 +9824,7 @@ func _make_invention_hud_button(caption: String, pos: Vector2, sz: Vector2, acce
 	return btn
 
 func _build_nicholas_invention_buttons() -> void:
-	if not is_instance_valid(battle_ui):
+	if not is_instance_valid(battle_ui) or not _chapter2_system_active():
 		return
 	var is_mob := _is_mobile_platform()
 	var base_x := 640.0 if is_mob else 18.0
@@ -9557,7 +9879,7 @@ func _update_nicholas_invention_buttons() -> void:
 			nicholas_hud_steam_btn.disabled = false
 
 func _activate_nicholas_broadside() -> void:
-	if not nicholas_broadside_unlocked or not game_active or get_tree().paused or story_dialogue_active:
+	if not _chapter2_system_active() or not nicholas_broadside_unlocked or not game_active or get_tree().paused or story_dialogue_active:
 		return
 	if nicholas_broadside_cd > 0.0 or not is_instance_valid(player) or not is_instance_valid(game_layer):
 		return
@@ -9597,7 +9919,7 @@ func _activate_nicholas_broadside() -> void:
 	_update_nicholas_invention_buttons()
 
 func _activate_nicholas_barrier() -> void:
-	if not nicholas_barrier_unlocked or not game_active or get_tree().paused or story_dialogue_active:
+	if not _chapter2_system_active() or not nicholas_barrier_unlocked or not game_active or get_tree().paused or story_dialogue_active:
 		return
 	if nicholas_barrier_active > 0.0 or nicholas_barrier_cd > 0.0 or not is_instance_valid(player):
 		return
@@ -9626,7 +9948,7 @@ func _on_nicholas_barrier_broken() -> void:
 	_update_nicholas_invention_buttons()
 
 func _activate_nicholas_steam() -> void:
-	if not nicholas_steam_unlocked or not game_active or get_tree().paused or story_dialogue_active:
+	if not _chapter2_system_active() or not nicholas_steam_unlocked or not game_active or get_tree().paused or story_dialogue_active:
 		return
 	if nicholas_steam_active > 0.0 or nicholas_steam_cd > 0.0 or not is_instance_valid(player):
 		return
@@ -10659,7 +10981,7 @@ func _show_blueprints_menu() -> void:
 func _show_cloud_account_menu() -> void:
 	_clear_menu()
 	_make_title(_chapter2_text("АККАУНТ И ОБЛАЧНЫЕ СЕРВЕРЫ", "ACCOUNT & CLOUD SERVERS", "АККАУНТ ЖӘНЕ БҰЛТ СЕРВЕРЛЕР"))
-	var logged := is_instance_valid(net_manager) and bool(net_manager.get("is_logged_in"))
+	var logged: bool = is_instance_valid(net_manager) and bool(net_manager.get("is_logged_in"))
 	var status_msg := _chapter2_text(
 		"Статус: Вход выполнен (%s)" % str(net_manager.get("account_email")) if logged else "Статус: Гостевой / Локальный режим",
 		"Status: Signed in (%s)" % str(net_manager.get("account_email")) if logged else "Status: Guest / Local mode",

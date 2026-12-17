@@ -22,6 +22,18 @@ const AVATARS := [
 	{"id": 18, "ru": "Элитный корсар", "en": "Elite Corsair", "unlock": "ach:new_fleet", "kk": "Элиталы корсар"},
 	{"id": 19, "ru": "Легендарный адмирал", "en": "Legendary Admiral", "kk": "Аңызға айналған адмирал", "unlock": "ach:sink_500"},
 	{"id": 20, "ru": "Владыка глубин", "en": "Abyssal Sea Lord", "kk": "Тұңғиық әміршісі", "unlock": "ach:kraken_slayer"},
+	{"id": 21, "ru": "Дуэлянт Синего знамени", "en": "Blue Banner Duelist", "kk": "Көк ту дуэлянты", "unlock": "ach:pvp_first_battle"},
+	{"id": 22, "ru": "Алый корсар", "en": "Scarlet Corsair", "kk": "Қызыл корсар", "unlock": "ach:pvp_first_win"},
+	{"id": 23, "ru": "Адмирал Золотого флота", "en": "Golden Fleet Admiral", "kk": "Алтын флот адмиралы", "unlock": "ach:pvp_10_wins"},
+	{"id": 24, "ru": "Серебряный ветеран", "en": "Silver Veteran", "kk": "Күміс ардагер", "unlock": "ach:pvp_25_kills"},
+	{"id": 25, "ru": "Охотник на бездну", "en": "Abyss Hunter", "kk": "Тұңғиық аңшысы", "unlock": "ach:hunt_first_boss"},
+	{"id": 26, "ru": "Заклинатель приливов", "en": "Tidecaller", "kk": "Толқын шақырушы", "unlock": "ach:hunt_3_bosses"},
+	{"id": 27, "ru": "Покоритель Кракена", "en": "Kraken Conqueror", "kk": "Кракенді бағындырушы", "unlock": "ach:hunt_10_bosses"},
+	{"id": 28, "ru": "Страж глубин", "en": "Abyssal Warden", "kk": "Тұңғиық сақшысы", "unlock": "ach:hunt_abyssal_legend"},
+	{"id": 29, "ru": "Последний флагман", "en": "Last Flagship", "kk": "Соңғы флагман", "unlock": "ach:last_first_win"},
+	{"id": 30, "ru": "Капитан Багровой бури", "en": "Crimson Storm Captain", "kk": "Қызыл дауыл капитаны", "unlock": "ach:last_3_wins"},
+	{"id": 31, "ru": "Король выживших", "en": "King of Survivors", "kk": "Тірі қалғандар патшасы", "unlock": "ach:last_10_wins"},
+	{"id": 32, "ru": "Легенда последнего моря", "en": "Legend of the Last Sea", "kk": "Соңғы теңіздің аңызы", "unlock": "ach:last_25_wins"},
 ]
 
 const FRAME_METADATA := {
@@ -53,6 +65,18 @@ const FRAME_METADATA := {
 	"new_fleet": {"ru": "Паруса армады", "en": "Armada Sails", "kk": "Армада желкендері", "desc_ru": "Золочёная рамка владельца полного флота.", "desc_en": "Gilded frame for unlocking the full fleet.", "desc_kk": "Толық флот иесінің алтын жақтауы."},
 	"sea_events": {"ru": "Покоритель стихий", "en": "Storm Tamer", "kk": "Дүлейді бағындырушы", "desc_ru": "Штормовая рамка за все морские события.", "desc_en": "Storm frame for witnessing all sea events.", "desc_kk": "Барлық теңіз оқиғаларын көргені үшін жақтау."},
 	"kraken_slayer": {"ru": "Щупальца Кракена", "en": "Kraken Tentacles", "kk": "Кракен қармауыштары", "desc_ru": "Редкая неоново-фиолетовая рамка победителя Кракена.", "desc_en": "Rare abyssal frame for slaying the Kraken.", "desc_kk": "Кракенді жеңгені үшін сирек жақтау."},
+	"pvp_first_battle": {"ru": "Рамка первого вызова", "en": "First Challenge Frame", "kk": "Алғашқы сынақ жақтауы", "desc_ru": "Сине-стальная рамка за первый завершённый PvP-матч.", "desc_en": "Blue-steel frame for completing your first PvP match.", "desc_kk": "Алғашқы PvP матчы үшін көк болат жақтау."},
+	"pvp_first_win": {"ru": "Рамка победного залпа", "en": "Victory Broadside Frame", "kk": "Жеңіс дүркін жақтауы", "desc_ru": "Алый корсарский ободок за первую победу в PvP.", "desc_en": "Scarlet corsair frame for your first PvP victory.", "desc_kk": "Алғашқы PvP жеңісі үшін қызыл корсар жақтауы."},
+	"pvp_10_wins": {"ru": "Адмиральская корона", "en": "Admiral's Crown", "kk": "Адмирал тәжі", "desc_ru": "Золотая адмиральская рамка за 10 побед в PvP.", "desc_en": "Golden admiral frame for 10 PvP victories.", "desc_kk": "10 PvP жеңісі үшін алтын адмирал жақтауы."},
+	"pvp_25_kills": {"ru": "Стальная слава", "en": "Steel Glory", "kk": "Болат даңқ", "desc_ru": "Серебряная рамка за 25 потопленных кораблей в PvP.", "desc_en": "Silver frame for sinking 25 ships in PvP.", "desc_kk": "PvP режимінде 25 кеме батырғаны үшін күміс жақтау."},
+	"hunt_first_boss": {"ru": "Рамка охотника", "en": "Hunter's Frame", "kk": "Аңшы жақтауы", "desc_ru": "Бирюзовая рамка за первое побеждённое морское чудовище.", "desc_en": "Teal frame for defeating your first sea monster.", "desc_kk": "Алғашқы теңіз құбыжығын жеңгені үшін көгілдір жақтау."},
+	"hunt_3_bosses": {"ru": "Трезубец приливов", "en": "Tide Trident", "kk": "Толқын үштігі", "desc_ru": "Фиолетовая рамка за три победы над чудовищами.", "desc_en": "Violet frame for defeating three sea monsters.", "desc_kk": "Үш теңіз құбыжығын жеңгені үшін күлгін жақтау."},
+	"hunt_10_bosses": {"ru": "Глаз Кракена", "en": "Kraken Eye", "kk": "Кракен көзі", "desc_ru": "Морская рамка с сиянием бездны за 10 побед над боссами.", "desc_en": "Abyss-glow frame for 10 monster victories.", "desc_kk": "10 құбыжықты жеңгені үшін тұңғиық сәулелі жақтау."},
+	"hunt_abyssal_legend": {"ru": "Печать бездны", "en": "Abyssal Seal", "kk": "Тұңғиық мөрі", "desc_ru": "Легендарная фиолетовая рамка за 25 побеждённых чудовищ.", "desc_en": "Legendary violet frame for defeating 25 sea monsters.", "desc_kk": "25 теңіз құбыжығын жеңгені үшін аңыздық күлгін жақтау."},
+	"last_first_win": {"ru": "Рамка последнего флага", "en": "Last Flag Frame", "kk": "Соңғы ту жақтауы", "desc_ru": "Чёрно-золотая рамка за первую победу в режиме «Последний капитан».", "desc_en": "Black-and-gold frame for your first Last Captain victory.", "desc_kk": "«Соңғы капитан» режиміндегі алғашқы жеңіс үшін қара-алтын жақтау."},
+	"last_3_wins": {"ru": "Багровая буря", "en": "Crimson Tempest", "kk": "Қызыл дауыл", "desc_ru": "Огненная рамка за три победы в режиме «Последний капитан».", "desc_en": "Ember frame for three Last Captain victories.", "desc_kk": "«Соңғы капитан» режиміндегі үш жеңіс үшін жалынды жақтау."},
+	"last_10_wins": {"ru": "Корона выжившего", "en": "Survivor's Crown", "kk": "Тірі қалған тәжі", "desc_ru": "Золотая королевская рамка за 10 побед в режиме «Последний капитан».", "desc_en": "Royal gold frame for 10 Last Captain victories.", "desc_kk": "«Соңғы капитан» режиміндегі 10 жеңіс үшін алтын жақтау."},
+	"last_25_wins": {"ru": "Владыка последнего моря", "en": "Lord of the Last Sea", "kk": "Соңғы теңіз әміршісі", "desc_ru": "Сияющая легендарная рамка за 25 побед в режиме выживания.", "desc_en": "Radiant legendary frame for 25 survival victories.", "desc_kk": "Тірі қалу режиміндегі 25 жеңіс үшін аңыздық жақтау."},
 }
 
 const CAPTAIN_RANKS := [
@@ -100,7 +124,7 @@ static func next_level_requirement(current_level: int) -> int:
 	return 1 << current_level
 
 static func rank_for_level(level: int, lang: String) -> String:
-	var best := CAPTAIN_RANKS[0]
+	var best: Dictionary = CAPTAIN_RANKS[0]
 	for r in CAPTAIN_RANKS:
 		if level >= int(r["level"]):
 			best = r

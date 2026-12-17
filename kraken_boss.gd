@@ -2,6 +2,7 @@ extends Area2D
 
 signal defeated
 signal player_hit(amount: float)
+signal hit_requested(damage: float, tentacle_index: int)
 
 const TentacleHitboxScript = preload("res://kraken_tentacle_hitbox.gd")
 
@@ -32,6 +33,7 @@ var hit_flash := 0.0
 var tentacle_contact_cooldown := 0.0
 var splash_rings: Array[Dictionary] = []
 var mobile_update_accumulator := 0.0
+var network_replica := false
 
 func setup(target: Node2D) -> void:
 	player_ref = target
@@ -44,6 +46,46 @@ func setup(target: Node2D) -> void:
 	for i in range(8):
 		tentacle_health.append(tentacle_max_health)
 		tentacle_alive.append(true)
+
+func apply_network_state(world_position: Vector2, new_hp: float, new_max_hp: float, new_phase: int, alive_values: Array, health_values: Array, warning_time: float, warning_position: Vector2, warning_type: String, warning_index: int, is_retreating: bool, synced_visual_time: float) -> void:
+	global_position = world_position
+	visual_time = synced_visual_time
+	hp = maxf(0.0, new_hp)
+	max_hp = maxf(1.0, new_max_hp)
+	phase = clampi(new_phase, 1, 3)
+	last_phase = phase
+	attack_warning_timer = maxf(0.0, warning_time)
+	attack_warning_position = warning_position
+	attack_kind = warning_type
+	attacking_tentacle_index = warning_index
+	retreating = is_retreating
+	for i in range(mini(8, alive_values.size())):
+		tentacle_alive[i] = bool(alive_values[i])
+		if i < health_values.size():
+			tentacle_health[i] = maxf(0.0, float(health_values[i]))
+		if i < tentacle_hitboxes.size() and is_instance_valid(tentacle_hitboxes[i]):
+			tentacle_hitboxes[i].visible = tentacle_alive[i] and not retreating
+			tentacle_hitboxes[i].collision_layer = 2 if tentacle_alive[i] and not retreating else 0
+	if retreating:
+		collision_layer = 0
+	modulate.a = 0.25 if retreating else 1.0
+	queue_redraw()
+
+func _update_replica_visuals(delta: float) -> void:
+	visual_time += delta
+	hit_flash = maxf(0.0, hit_flash - delta)
+	for i in range(tentacle_hitboxes.size()):
+		if not is_instance_valid(tentacle_hitboxes[i]):
+			continue
+		var angle := float(i) * TAU / 8.0 + sin(visual_time * 0.78 + float(i)) * 0.22
+		var radius := 158.0 + sin(visual_time * 1.55 + float(i) * 1.7) * 20.0
+		if attack_warning_timer > 0.0 and i == attacking_tentacle_index:
+			angle = (attack_warning_position - global_position).angle()
+			radius = 196.0
+		tentacle_hitboxes[i].position = Vector2.from_angle(angle) * radius
+		tentacle_hitboxes[i].visible = tentacle_alive[i] and not retreating
+		tentacle_hitboxes[i].collision_layer = 2 if tentacle_alive[i] and not retreating else 0
+	queue_redraw()
 
 func _ready() -> void:
 	collision_layer = 2
@@ -68,6 +110,9 @@ func _process(delta: float) -> void:
 			return
 		delta = mobile_update_accumulator
 		mobile_update_accumulator = 0.0
+	if network_replica:
+		_update_replica_visuals(delta)
+		return
 	visual_time += delta
 	hit_flash = maxf(0.0, hit_flash - delta)
 	tentacle_contact_cooldown = maxf(0.0, tentacle_contact_cooldown - delta)
@@ -157,6 +202,9 @@ func _regrow_tentacles() -> void:
 func take_hit(damage: float) -> void:
 	if retreating or damage <= 0.0 or spawn_intro_timer > 0.0:
 		return
+	if network_replica:
+		hit_requested.emit(clampf(damage, 0.0, 100.0), -1)
+		return
 	hp = maxf(0.0, hp - damage)
 	hit_flash = 0.16
 	if hp <= 0.0:
@@ -178,6 +226,9 @@ func try_lightning_hit(world_position: Vector2, radius: float, damage: float) ->
 
 func take_tentacle_hit(index: int, damage: float) -> void:
 	if retreating or spawn_intro_timer > 0.0 or index < 0 or index >= tentacle_health.size() or not tentacle_alive[index]:
+		return
+	if network_replica:
+		hit_requested.emit(clampf(damage, 0.0, 100.0), index)
 		return
 	tentacle_health[index] = maxf(0.0, tentacle_health[index] - damage)
 	hp = maxf(0.0, hp - damage * 0.40)

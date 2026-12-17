@@ -16,7 +16,7 @@ static func _card_style(bg := Color("#0d2238", 0.96), border := Color("#d4a853",
 static func build_avatar_with_frame(avatar_id: int, frame_id: String, box_size := 96.0) -> Control:
 	var holder := Control.new()
 	holder.custom_minimum_size = Vector2(box_size, box_size)
-	var av_path := "res://textures/avatars/avatar_%02d.png" % clampi(avatar_id, 1, 20)
+	var av_path := "res://textures/avatars/avatar_%02d.png" % clampi(avatar_id, 1, 32)
 	var av_rect := TextureRect.new()
 	av_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	av_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -128,7 +128,7 @@ static func show_captain_profile(m: Node) -> void:
 	nav_grid.add_theme_constant_override("h_separation", 10)
 	nav_grid.add_theme_constant_override("v_separation", 8)
 	m.menu_content.add_child(nav_grid)
-	nav_grid.add_child(m._create_styled_button(m._chapter2_text("АВАТАРКИ (20)", "AVATARS (20)", "АВАТАРЛАР (20)"), func(): show_avatar_picker(m), true, 44.0))
+	nav_grid.add_child(m._create_styled_button(m._chapter2_text("АВАТАРКИ (32)", "AVATARS (32)", "АВАТАРЛАР (32)"), func(): show_avatar_picker(m), true, 44.0))
 	nav_grid.add_child(m._create_styled_button(m._chapter2_text("КОЛЛЕКЦИЯ РАМОК", "FRAME COLLECTION", "ЖАҚТАУЛАР"), func(): show_frame_collection(m), true, 44.0))
 	nav_grid.add_child(m._create_styled_button(m._t("stats"), func(): show_full_statistics(m), false, 44.0))
 	nav_grid.add_child(m._create_styled_button(m._t("achievements"), m._show_achievements, false, 44.0))
@@ -155,9 +155,9 @@ static func show_captain_profile(m: Node) -> void:
 		m._chapter2_text("Сюжет: Глава %d  •  Пройдено миссий: %d / 27  •  Глав завершено: %d / 3" % [cur_chapter, completed_missions, completed_chapters],
 			"Story: Chapter %d  •  Missions: %d / 27  •  Chapters Done: %d / 3" % [cur_chapter, completed_missions, completed_chapters],
 			"Сюжет: %d-тарау  •  Өтілген миссия: %d / 27  •  Аяқталған тарау: %d / 3" % [cur_chapter, completed_missions, completed_chapters]),
-		m._chapter2_text("Достижений: %d / 28  •  Любимый корабль: %s" % [m.unlocked.size(), fav_ship_name],
-			"Achievements: %d / 28  •  Favorite Ship: %s" % [m.unlocked.size(), fav_ship_name],
-			"Жетістіктер: %d / 28  •  Сүйікті кеме: %s" % [m.unlocked.size(), fav_ship_name]),
+		m._chapter2_text("Достижений: %d / 40  •  Любимый корабль: %s" % [m.unlocked.size(), fav_ship_name],
+			"Achievements: %d / 40  •  Favorite Ship: %s" % [m.unlocked.size(), fav_ship_name],
+			"Жетістіктер: %d / 40  •  Сүйікті кеме: %s" % [m.unlocked.size(), fav_ship_name]),
 		m._chapter2_text("Сильнейший побеждённый босс: %s" % boss_name,
 			"Strongest Defeated Boss: %s" % boss_name,
 			"Жеңілген ең мықты босс: %s" % boss_name),
@@ -176,7 +176,7 @@ static func show_avatar_picker(m: Node, preview_id := -1) -> void:
 	m._clear_menu()
 	var lang: String = m.language
 	var active_preview: int = m.selected_avatar_id if preview_id < 1 else preview_id
-	m._make_title(m._chapter2_text("ВЫБОР АВАТАРКИ (20)", "CHOOSE AVATAR (20)", "АВАТАР ТАҢДАУ (20)"))
+	m._make_title(m._chapter2_text("ВЫБОР АВАТАРКИ (32)", "CHOOSE AVATAR (32)", "АВАТАР ТАҢДАУ (32)"))
 
 	var prev_panel := PanelContainer.new()
 	prev_panel.add_theme_stylebox_override("panel", _card_style(Color("#0b1d33", 0.96), Color("#deb35b", 0.95)))
@@ -242,7 +242,7 @@ static func show_avatar_picker(m: Node, preview_id := -1) -> void:
 static func show_frame_collection(m: Node) -> void:
 	m._clear_menu()
 	var lang: String = m.language
-	m._make_title(m._chapter2_text("КОЛЛЕКЦИЯ РАМОК (%d / 28)" % m.unlocked_frames.size(), "FRAME COLLECTION (%d / 28)" % m.unlocked_frames.size(), "ЖАҚТАУЛАР (%d / 28)" % m.unlocked_frames.size()))
+	m._make_title(m._chapter2_text("КОЛЛЕКЦИЯ РАМОК (%d / %d)" % [m.unlocked_frames.size(), ProfileData.FRAME_METADATA.size()], "FRAME COLLECTION (%d / %d)" % [m.unlocked_frames.size(), ProfileData.FRAME_METADATA.size()], "ЖАҚТАУЛАР (%d / %d)" % [m.unlocked_frames.size(), ProfileData.FRAME_METADATA.size()]))
 	if m.selected_frame_id != "":
 		m._add_menu_button(m._chapter2_text("СНЯТЬ ТЕКУЩУЮ РАМКУ", "UNEQUIP FRAME", "ЖАҚТАУДЫ ШЕШУ"), func():
 			m.selected_frame_id = ""
@@ -303,7 +303,11 @@ static func show_full_statistics(m: Node) -> void:
 	var fav_ship: String = m._ship_display_name(m._get_favorite_ship_id())
 	var boss_name := ProfileData.boss_display_name(m.strongest_defeated_boss, lang)
 
+	var mode_stats: Dictionary = m.new_mode_stats
 	var rows := [
+		m._chapter2_text("PvP: матчей %d • побед %d • потоплено %d" % [int(mode_stats.get("pvp_matches", 0)), int(mode_stats.get("pvp_wins", 0)), int(mode_stats.get("pvp_kills", 0))], "PvP: matches %d • wins %d • ships sunk %d" % [int(mode_stats.get("pvp_matches", 0)), int(mode_stats.get("pvp_wins", 0)), int(mode_stats.get("pvp_kills", 0))], "PvP: матч %d • жеңіс %d • кеме %d" % [int(mode_stats.get("pvp_matches", 0)), int(mode_stats.get("pvp_wins", 0)), int(mode_stats.get("pvp_kills", 0))]),
+		m._chapter2_text("Охота: выходов %d • побед над чудовищами %d" % [int(mode_stats.get("hunt_runs", 0)), int(mode_stats.get("hunt_bosses", 0))], "Monster Hunts: runs %d • monsters defeated %d" % [int(mode_stats.get("hunt_runs", 0)), int(mode_stats.get("hunt_bosses", 0))], "Аңшылық: шығу %d • жеңілген құбыжық %d" % [int(mode_stats.get("hunt_runs", 0)), int(mode_stats.get("hunt_bosses", 0))]),
+		m._chapter2_text("Последний капитан: матчей %d • побед %d" % [int(mode_stats.get("last_matches", 0)), int(mode_stats.get("last_wins", 0))], "Last Captain: matches %d • wins %d" % [int(mode_stats.get("last_matches", 0)), int(mode_stats.get("last_wins", 0))], "Соңғы капитан: матч %d • жеңіс %d" % [int(mode_stats.get("last_matches", 0)), int(mode_stats.get("last_wins", 0))]),
 		m._chapter2_text("Всего потоплено кораблей: %d" % m.total_kills, "Total Ships Sunk: %d" % m.total_kills, "Барлығы батырылған кеме: %d" % m.total_kills),
 		m._chapter2_text("Всего побеждено боссов: %d" % m.total_bosses_defeated, "Total Bosses Defeated: %d" % m.total_bosses_defeated, "Жеңілген босстар: %d" % m.total_bosses_defeated),
 		m._chapter2_text("Пройдено сюжетных миссий: %d / 27" % completed_missions, "Story Missions Completed: %d / 27" % completed_missions, "Өтілген сюжеттік миссия: %d / 27" % completed_missions),

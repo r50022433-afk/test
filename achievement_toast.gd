@@ -34,6 +34,9 @@ const RARITIES := {
 	"secret_cove": "special",
 	"kraken_slayer": "special",
 	"convoy_25": "special",
+	"pvp_first_battle": "common", "hunt_first_boss": "common", "last_first_win": "common",
+	"pvp_first_win": "rare", "pvp_25_kills": "rare", "hunt_3_bosses": "rare", "last_3_wins": "rare",
+	"pvp_10_wins": "epic", "hunt_10_bosses": "epic", "hunt_abyssal_legend": "epic", "last_10_wins": "epic", "last_25_wins": "legendary",
 }
 
 var _queue: Array[Dictionary] = []

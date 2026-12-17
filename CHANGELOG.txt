@@ -84,3 +84,40 @@ PIRATE SEA 0.16.3 - FLEET & FOUR-PLAYER UPDATE
 - Added ten optional Chapter I bonus objectives and 75-coin completion rewards.
 - Updated mission briefing, in-game HUD progress and completion screens for bonus objectives.
 - Kept Chapter I's ten mission maps, fleet scaling and Edward's 50 HP starter-boat cap intact.
+
+
+0.46.0 — New Modes Preview (source update)
+------------------------------------------
+NEW GAME MODES
+- PvP Battles: network match for 2–4 captains, three lives per player, a
+  seven-takedown target, a four-minute timer, authoritative host hit checks,
+  host-managed damage/respawns and two seconds of respawn protection.
+- Monster Hunt: solo or cooperative Kraken hunt, scaled boss health, three
+  boss phases, synchronized boss position/health/tentacle/attack-warning state,
+  host-validated client hits and network team-wipe result handling.
+- Last Captain: one life per player, no respawns, visible shrinking storm ring,
+  periodic out-of-zone damage, last-survivor victory and draw handling.
+
+PROFILE AND REWARDS
+- Added 12 mode-specific achievements (four per new mode).
+- Added 12 matching unlockable profile avatars (avatar IDs 21–32).
+- Added 12 matching profile frames (frame metadata now contains 40 entries).
+- Added 12 achievement emblem textures and three dedicated mode illustrations.
+- Added persistent statistics for PvP, Monster Hunt and Last Captain.
+- Added end-of-match result panels and mode-specific coin rewards.
+- Added the new modes to the online room mode selector.
+
+TECHNICAL
+- Added NewModesController for host-authoritative PvP/Last Captain state and
+  synchronized Kraken Hunt boss state.
+- Added movement lock support for eliminated/knocked-down players.
+- Added a competitive spawn separation pass, PvP respawn protection and host
+  handling for players disconnecting during competitive matches.
+- Added a verification and known-limitations guide in README.txt.
+
+IMPORTANT
+- The supplied editable source tree was 0.40.0, while the archive also
+  contained a compiled 0.45.0 APK. This update is based on the editable source
+  only; the original 0.45.0 APK/PCK are preserved as reference files and are
+  not rebuilt or merged into the new source preview.
+- This project has not been run or exported in Godot in this environment.

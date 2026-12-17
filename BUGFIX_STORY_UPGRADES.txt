@@ -1,0 +1,19 @@
+BUGFIX — STORY-ONLY SHIP UPGRADES LEAKING INTO REGULAR MODES
+
+Fixed in this source update:
+1. Chapter II ship upgrade bonuses now require BOTH Story Mode and Nicholas recruited.
+2. Chapter II upgrade level lookup returns 0 outside Story Mode.
+3. Player visual upgrade overlay data is cleared outside Story Mode, so the regular ship no longer displays story workshop armor/rigging/cannon visuals.
+4. Story-only hull, sails, reload, cannon damage and maneuverability bonuses are disabled outside Story Mode.
+5. Nicholas Auto-Repair, Broadside Guns, Emergency Barrier and Steam Booster are disabled outside Story Mode.
+6. Nicholas shell selector and invention HUD buttons are only created in Story Mode.
+7. Direct ability activation is guarded, so keyboard/mobile callbacks cannot activate story inventions in regular modes.
+8. Story invention timers are reset when a regular session starts.
+9. Regular game progress and saved story upgrade levels are preserved; the fix gates their use rather than deleting the player's story progress.
+
+Implementation note:
+The central helper _chapter2_system_active() is the single gate for Chapter II/III workshop effects.
+
+Validation:
+- Source-level checks and archive CRC validation performed.
+- Godot runtime/editor export was not available in this environment, so an in-engine playtest and APK export are still required.

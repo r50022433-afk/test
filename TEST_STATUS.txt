@@ -1,0 +1,13 @@
+TEST STATUS — Pirate Sea 0.46.0 fixed source
+
+[PASS] Original uploaded ZIP archive CRC check.
+[PASS] New-mode source ZIP archive CRC check before patching.
+[PASS] Static source audit of Chapter II/III upgrade and invention call sites.
+[PASS] Central Story Mode + Nicholas gate added and referenced by gameplay effects.
+[PASS] Regular-mode player visual upgrade data is explicitly cleared.
+[PASS] Output archive re-opened and CRC-tested after packaging.
+[NOT RUN] Godot editor parse/import (Godot executable unavailable in this environment).
+[NOT RUN] Android APK export and device test.
+[NOT RUN] Live multiplayer test across multiple devices.
+
+Do not treat this archive as a tested APK release until the remaining checks are completed.

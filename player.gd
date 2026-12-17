@@ -40,6 +40,7 @@ var external_drift := Vector2.ZERO
 var wake_phase := 0.0
 var headwind_direction := Vector2.ZERO
 var network_remote := false
+var movement_locked := false
 var network_target_position := Vector2.ZERO
 var network_target_rotation := 0.0
 var network_state_received := false
@@ -162,6 +163,11 @@ func _physics_process(delta: float) -> void:
 			global_position = global_position.lerp(network_target_position, blend)
 			rotation = lerp_angle(rotation, network_target_rotation, blend)
 		velocity = Vector2.ZERO
+		queue_redraw()
+		return
+	if movement_locked:
+		velocity = Vector2.ZERO
+		move_and_slide()
 		queue_redraw()
 		return
 	var input_dir := mobile_move_vector if mobile_move_vector.length_squared() > 0.01 else Vector2(

@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Pirate Sea"
-config/version="0.40.0 Pre-Release 4"
+config/name="Pirate Sea 0.46.0 - New Modes Preview"
+config/version="0.46.0"
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.png"

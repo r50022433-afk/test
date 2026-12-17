@@ -1,143 +1,121 @@
-PRE-RELEASE NOTICE
-This archive contains the Godot project source for Pirate Sea 0.40.0 Pre-release.
-Open project.godot in Godot 4.7 or a compatible Godot 4.x version.
-The project has not been run or exported in this environment. See CHANGELOG.txt and TEST_REPORT_0.40.0.txt for changes and validation limits.
+PIRATE SEA 0.46.0 — NEW MODES PREVIEW (SOURCE PROJECT)
+====================================================
 
-PIRATE SEA — 0.40.0 PRE-RELEASE
+WHAT THIS PACKAGE CONTAINS
+--------------------------
+This is a Godot source-project update that adds three new modes, their network
+rules, their UI artwork, mode achievements, unlockable profile avatars and
+achievement frames. It also includes a verification checklist and technical
+notes. The project is intended to be opened in Godot 4.7, matching the engine
+feature version declared by the supplied project.godot.
 
-Godot 4 project. Open project.godot in Godot 4.x to run. Part 2 expands Convoy Escort and adds optional story challenges to every mission in Chapter I.
+IMPORTANT SOURCE-VERSION NOTE
+-----------------------------
+The uploaded archive was named Pirate Sea 0.45.0, and it contained an Android
+APK named Pirate_Sea_0.45.0.apk. However, the editable Godot project inside that
+archive is stored in a folder named Pirate_Sea_0.40.0_PreRelease and its source
+changelog ends at 0.40.0. The contents of the 0.45.0 APK are compiled and were
+not available as matching editable scripts in the archive.
 
-FRIENDS — NO FRIENDS SERVER OR URL
-- Open PROFILE -> FRIENDS. Each installation has a persistent PS-XXXXXXXX player ID.
-- Enter your friend's ID and press ADD BY ID. Your friend receives an incoming request and can accept or decline it.
-- Friend IDs, accepted friends and received requests are saved locally.
-- A small UDP discovery channel on port 24569 sends friend requests, presence beacons and lobby invitations directly on the current local/VPN network. Presence updates every 8 seconds and expires after 22 seconds.
-- To invite a friend, create a room as host, open the lobby's INVITE TO ROOM button and choose a saved friend. The invite automatically includes the six-character room code; accepting connects to the sender's detected Radmin VPN address when available, otherwise the packet source IP. No address needs to be typed.
-- IMPORTANT: direct ID requests and invitations require both game clients to be running on the same local network or a VPN network that passes UDP broadcast. A normal Internet connection cannot deliver a friend request to an offline player by ID without some reachable relay/service. No friend backend or background service is included in this build.
-- Existing six-character room-code discovery and direct-IP joining remain available. Gameplay still uses the existing ENet P2P connection and supports one host plus up to three guests (four players total).
+For that reason, this 0.46.0 preview is built on the editable 0.40.0 source
+that was actually supplied. The original 0.45.0 APK and the original PCK are
+kept unchanged in reference_builds/ and are included only as references. This
+package does NOT claim to merge unknown code changes that may exist only inside
+the compiled 0.45.0 APK.
 
-CO-OP FIXES
-- Minelayer sea mines are now included in host-to-client world-state sync and appear on the guest's screen; the host remains authoritative for collision and damage.
-- Guests can trade with the synchronized merchant using a validated server RPC. Merchant purchase and shared-use state are synchronized.
-- Storm lightning is sent immediately through a reliable visual RPC so the guest does not miss the short flash. Lightning visuals remain synchronized; the enemy visual state is synchronized to all clients.
-- Enemy destruction, mine explosions, treasure bursts, power-up bursts, cannon muzzle flashes and enemy projectile launches are replicated as visual effects.
-- Enemy-kill and chest coin rewards are synchronized to all participants. Secret Cove discovery checks the host and every guest, and any guest can request and collect the replicated Cove chests.
-- Removed the dark edge vignette bars from the gameplay overlay to eliminate the transparent black frame.
+NEW MODES
+---------
+1. PvP Battles
+   * Designed for 2–4 captains in an online room.
+   * Each captain starts with three lives.
+   * The first captain to seven takedowns wins; otherwise the match is decided
+     by the score when the four-minute timer ends, or when only one captain
+     remains alive.
+   * The host validates hit requests against the last synchronized ship
+     positions and performs authoritative damage, life, respawn and score
+     updates. Competitive cannonballs are visual-only locally; hits are
+     resolved by the host.
+   * A respawn grants two seconds of spawn protection.
 
-NEW ENEMY FLEET
-- Bastion: heavy support vessel; nearby enemy ships take reduced damage while it is alive. A blue shield aura marks its protection radius.
-- Broadside Raider: fast strafing ship that fires a three-cannon spread.
-- Ghost Clipper: phases out briefly and performs a short dash.
-- Fire Bombardier: keeps distance and fires a three-shell incendiary spread.
-- Harpooner: closes in and briefly slows the player with a harpoon.
-- All three new enemy classes use dedicated ship textures and unlock in later waves.
+2. Monster Hunt
+   * Supports solo play and online cooperative play for up to four players.
+   * The first implemented hunt is a three-phase Kraken encounter.
+   * Kraken health scales with the number of participants.
+   * The room host owns the boss state and synchronizes its position, HP,
+     phase, tentacle state and attack-warning data to clients.
+   * Client hits on the network replica are sent to the host for validation;
+     clients do not independently reduce the authoritative boss HP.
+   * In network hunts, a downed player can spectate while teammates continue.
+     If every participant is down, the hunt is marked as failed.
 
-ALLIED SHIP ART
-- Added two new allied ships: Sunforged Frigate (repairs 8 HP every 12 seconds) and Phantom Corsair (automatically avoids one hit every 16 seconds, +8% speed). Both use dedicated ship textures.
-- New dedicated textures are included for the three new enemy ships and two new allied ships. Standard ship and campaign starter boat are unchanged.
+3. Last Captain
+   * Designed for 2–4 captains in an online room.
+   * Each captain has one life and cannot respawn.
+   * A visible storm boundary shrinks over a three-minute match.
+   * Ships outside the safe zone receive periodic damage.
+   * The last captain remaining inside the storm wins. A complete wipe is
+     recorded as a draw.
 
-NETWORK PORTS
-- UDP 24567: gameplay ENet connection.
-- UDP 24568: existing six-character room discovery.
-- UDP 24569: direct friend requests, presence and room invitations (same LAN/VPN broadcast network only).
+NETWORK MODEL
+-------------
+The three modes use the existing ENet multiplayer setup in the project. There
+is no dedicated game server added by this update. The room host is authoritative
+for competitive damage and the Kraken boss state; players join through the
+existing room/lobby flow. For LAN testing, both devices should use the same
+Wi-Fi network or hotspot and one device should host the room.
 
-LOCALIZATION
-- Friend menu strings are available in Russian, English and Kazakh.
+ACHIEVEMENTS, AVATARS AND FRAMES
+-------------------------------
+Twelve achievements have been added: four for PvP, four for Monster Hunt and
+four for Last Captain. Every new achievement unlocks one matching avatar and
+one matching frame. The profile collection grows from 20 to 32 avatars, and the
+frame metadata grows from 28 to 40 entries. New achievement emblems, avatars,
+frames and the three mode illustrations are located under textures/.
 
+The new mode statistics are saved alongside the existing statistics:
+PvP matches, PvP wins, PvP takedowns, hunt attempts, defeated monsters, Last
+Captain matches and Last Captain wins.
 
-CONTROLS
-- WASD / arrow keys: sail
-- Mouse: aim
-- Space / left mouse button: fire
-- E: trade with a nearby trading ship
-- Esc: pause / resume; use the pause menu to return to the main menu
+HOW TO OPEN AND TEST
+--------------------
+1. Open project.godot in Godot 4.7.
+2. Let the editor import the newly added PNG textures. The new PNGs do not ship
+   with generated .godot/imported cache files; Godot creates those during import.
+3. Run the project and open Play / Game Modes.
+4. Test Monster Hunt solo first.
+5. For online tests, create a room on one device and join it from another device
+   on the same Wi-Fi/hotspot. The host chooses PvP, Monster Hunt or Last Captain
+   in the room mode selector and starts the match.
+6. Confirm that each device uses the same game build and project version.
 
-PLAYER PROFILE & PROGRESSION
-- Set a custom nickname in PLAYER PROFILE or leave it empty for a random sea nickname.
-- Ship upgrades are saved locally.
-- The main menu has a PROMO CODES screen. The code ИМБА sets every ship upgrade to level 5 and can be redeemed once per save.
+MANUAL NETWORK TESTS TO PERFORM BEFORE RELEASE
+----------------------------------------------
+* PvP: two-player and four-player rooms, all players firing, three deaths,
+  respawn protection, score-to-seven, timer expiry, host leaving and guest
+  leaving.
+* Monster Hunt: host and guest both damaging the body and tentacles, phase
+  changes syncing, boss HP scaling with player count, one player being downed,
+  all players being downed, host disconnect during a hunt.
+* Last Captain: storm radius syncing, damage outside the ring, one player
+  eliminated, last survivor win, simultaneous final elimination/draw, timer
+  expiry and disconnects.
+* Profile: unlock one achievement from each mode, restart the game, confirm
+  that its avatar and frame remain unlocked, equip both, and verify the profile
+  on a fresh save.
+* Localization: switch between Russian, English and Kazakh and inspect all new
+  menus, achievement titles, profile names and match results.
 
-MULTIPLAYER ROOMS
-- Open NETWORK GAME and choose CREATE ROOM. The host receives a random 6-character room code.
-- The host remains in the lobby after guests connect. The game starts when the host presses START GAME; the lobby shows the current count up to 4/4.
-- The host can invite up to three other players. The room code remains visible during the voyage.
-- Up to four players can play in one room: one host plus three guests. All players' positions, health, nicknames, active buffs and world interactions use separate peer IDs.
-- For play over the Internet without a public relay, all players must join the same Radmin VPN network. On a same-LAN connection, room-code discovery can find the host automatically.
-- Guests join by six-character room code or an invite from a saved friend. The invite supplies the host address automatically; there is no manual host-address field in the lobby.
-- UDP port 24567 is used for gameplay. UDP port 24568 is used for local room-code discovery. UDP port 24569 is used for direct friend discovery and invites.
-- No public matchmaking or relay server is included.
+BUILD STATUS / LIMITATIONS
+--------------------------
+The source edits and asset generation are included, but this environment did
+not have the Godot editor/runtime available. Therefore the project has NOT
+been opened in Godot, run, exported or tested on Android/PC in this session.
+No updated APK is included. The old APK in reference_builds is the original
+0.45.0 binary and is not the build produced by these source changes.
 
-CO-OP SYNC
-- The host is authoritative for enemy movement, spawning, enemy health and damage.
-- All four players can damage the same enemy; its health bar is synchronized for every player.
-- Enemies can target the closest ship. Each guest's damage and player state is relayed through the host to the other clients.
-- Positions, names, HP, ship variants and active boosts for every participant are synchronized independently with interpolation.
-- All players' cannon fire is shown to the other player.
-- Enemy cannonball launches are sent from the host to the other players as visual-only projectiles. The host remains responsible for collision and damage, preventing duplicate hits.
-- Active sea events, storm warnings/lightning visuals, event shipwreck/trading-ship visuals, treasures and power-ups are synchronized.
-
-LOCALIZATION
-- Russian, English and Kazakh are available in Settings.
-- Russian main-menu ship upgrade button is labeled “Прокачка Корабля”.
-- Network and promo-code screens have localized text.
-
-LIMITATIONS
-- The project still requires a real four-client Godot test to confirm network behavior on target computers and their LAN/Radmin VPN setup.
-- Direct friend requests by ID and presence require both clients to be running on the same LAN/VPN broadcast network; global cross-Internet ID lookup requires a reachable relay/service, which is intentionally not included.
-
-NEW IN ALPHA 0.15.1
-- Double Coins temporarily doubles coin rewards from ship kills and treasure chests.
-- Triple Shot is a rare permanent-for-this-voyage drop and can only be collected after Double Cannon.
-- Invincibility is a very rare enemy drop that protects the ship for 30 seconds, including against storm strikes.
-- Four separate lifetime achievements track 100, 250, 500 and 1,000 ships sunk.
-- Removed the top-right X buttons and the always-visible controls strip; controls are now shown only in the pause menu.
-- Replaced player, enemy and trading-ship artwork with a detailed ship fleet; each enemy type and the player have their own cannonball color.
-
-
-STORY CAMPAIGN PROTOTYPE
-- Added a separate STORY CAMPAIGN entry to the main menu; endless voyage remains available.
-- Campaign structure currently contains 6 chapters and 30 sequential missions.
-- Mission 1 has an opening briefing and a playable objective: sink 3 enemy ships.
-- Completing a mission unlocks the next one; campaign progress is saved locally.
-- The first pass reuses the existing naval combat system. The connected world map, fog-of-war region unlocking, branching choices, faction consequences, story scenes and later mission-specific objectives are planned for subsequent development.
-- Missions 2–30 currently use placeholder briefings and escalating sink-count objectives; they are not yet fully authored story missions.
-
-
-ALPHA 0.16.8 — CHAPTER I REWORK
-- Only Chapter I is available in this build; Chapters II–VI remain locked.
-- The original Edward / Thomas Rain story is retained and extended with extra dialogue.
-- All ten Chapter I battles have five times as many enemies as their previous fleet layouts, with unique visual map landmarks. Edward's story boat remains capped at 50 HP.
-- Ship portraits appear in the almanac fleet list; each boost and hindrance has an illustration.
-- Treasure Echo removed; Ricochet Core and Reload Curse added.
-
-
-PIRATE SEA 0.17.0 PART 2
-- Convoy Escort now has three merchant ship roles: a fast courier (220 HP), a balanced merchant barge (260 HP) and an armored cargo galleon (320 HP, 20% damage reduction). Each has its own travel speed. At least two of the three ships must arrive.
-- Press R while within 185 world units of a damaged convoy ship to repair it by 60 HP. There are three repairs for the whole run, with a 12-second shared cooldown. In P2P rooms the host validates and synchronizes repair requests.
-- Convoy results include delivered/lost totals and a coin payout. Enemy ships stop targeting convoy vessels that have already arrived or been destroyed.
-- Every Chapter I mission now has a distinct optional bonus objective. Completing it grants 75 extra coins; the regular mission goal and Edward's 50 HP cap are unchanged. Bonus conditions range from collecting chests to defeating particular enemy ship classes or preserving hull strength.
-- Chapter I keeps its ten missions and unique mission maps. Chapters II–VI remain locked.
-
-CONTROLS
-- R: repair a nearby damaged convoy ship (Convoy Escort only).
-
-
-ANDROID PORT — ALPHA 0.17.0
-- Landscape mobile layout with adaptive viewport stretch.
-- On-screen movement pad, hold-to-fire with nearest-enemy auto-aim, trade, convoy repair and pause buttons.
-- The desktop controls remain active on desktop builds.
-- Android export preset: see export_presets.cfg. Setup and limitations: see ANDROID_BUILD.txt.
-
-ANDROID PORT — ALPHA 0.17.0
-- Landscape mobile layout with adaptive viewport stretch.
-- On-screen movement pad, hold-to-fire with nearest-enemy auto-aim, trade, convoy repair and pause buttons.
-- Mobile HUD avoids covering the mission objective and teammate panel with touch controls.
-- Desktop controls remain available on desktop builds.
-- Android export preset: see export_presets.cfg. Build steps and limitations: see ANDROID_BUILD.txt.
-
-
-0.40.0 PRE-RELEASE FOLLOW-UP
-- Progressive hull damage visuals: cracks at several damage thresholds and subtle smoke at critical health.
-- Capped ambient ocean layer with small fish and distant seabirds; follows the player and redraws at a limited rate.
-- Chest reel pacing improved with smooth deceleration and staggered reward reveal. Rewards are rolled before animation; probabilities and amounts are unchanged.
-- Godot runtime validation is still required.
+The PvP and Last Captain modes use host-side line-of-fire hit checks rather
+than replicated physical cannonball collision between player ships. This is
+intentional for authoritative hit resolution, but it still requires live
+multi-device testing to tune latency, hit width and balance. The Monster Hunt
+currently uses the Kraken encounter as its implemented boss; more distinct
+monster types can be added in a later content pass.

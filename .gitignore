@@ -8,8 +8,6 @@ MoltenVK.xcframework/
 PirateSea/
 PirateSea.pck
 PrivacyInfo.xcprivacy
-libgodot_camera.visionos.debug.xcframework/
-libgodot_camera.visionos.release.xcframework/
 ios_build/
 ipa_out/
 *.ipa
